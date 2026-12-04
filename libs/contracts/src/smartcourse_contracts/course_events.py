@@ -44,6 +44,10 @@ class CourseSnapshotV1(BaseModel):
     # Every lesson in the course, in reading order. What learning measures progress and
     # completion against. None = sent by a producer that predates the field.
     lesson_ids: list[uuid.UUID] | None = None
+    # Courses a student must have completed before enrolling in this one. Enforced by
+    # learning against its own completion records. None = sent by a producer that
+    # predates the field (keep what you hold); [] = no prerequisites.
+    prerequisite_course_ids: list[uuid.UUID] | None = None
 
 
 class CourseEventV1(BaseModel):

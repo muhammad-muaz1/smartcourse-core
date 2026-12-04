@@ -1,0 +1,279 @@
+erDiagram
+    %% Database: identity_db
+    IDENTITY_USERS {
+        UUID id PK
+        VARCHAR email UK
+        VARCHAR hashed_password
+        VARCHAR full_name
+        user_role role
+        BOOLEAN is_active
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ updated_at
+    }
+    IDENTITY_REFRESH_TOKENS {
+        UUID id PK
+        UUID user_id FK
+        UUID family_id
+        VARCHAR token_hash UK
+        TIMESTAMPTZ expires_at
+        TIMESTAMPTZ revoked_at
+        UUID replaced_by_id FK
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ updated_at
+    }
+    IDENTITY_OUTBOX_MESSAGES {
+        UUID id PK
+        VARCHAR topic
+        UUID aggregate_id
+        JSONB payload
+        JSONB headers
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ published_at
+        INTEGER attempts
+        TEXT last_error
+    }
+
+    %% Database: course_db
+    COURSE_COURSES {
+        UUID id PK
+        VARCHAR title
+        TEXT description
+        course_level level
+        course_status status
+        UUID instructor_id
+        INTEGER max_enrollments
+        INTEGER revision
+        TIMESTAMPTZ published_at
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ updated_at
+    }
+    COURSE_PREREQUISITES {
+        UUID course_id PK, FK
+        UUID prerequisite_course_id PK, FK
+        TIMESTAMPTZ created_at
+    }
+    COURSE_MODULES {
+        UUID id PK
+        UUID course_id FK
+        VARCHAR title
+        TEXT description
+        INTEGER position
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ updated_at
+    }
+    COURSE_LESSONS {
+        UUID id PK
+        UUID module_id FK
+        UUID course_id FK
+        VARCHAR title
+        lesson_type lesson_type
+        JSONB body
+        INTEGER duration_minutes
+        INTEGER position
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ updated_at
+    }
+    COURSE_PUBLISH_RUNS {
+        UUID id PK
+        UUID course_id FK
+        UUID requested_by
+        publish_run_status status
+        VARCHAR workflow_id
+        JSONB steps
+        VARCHAR failed_step
+        TEXT error
+        TIMESTAMPTZ started_at
+        TIMESTAMPTZ finished_at
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ updated_at
+    }
+    COURSE_ASSETS {
+        UUID id PK
+        UUID course_id FK
+        UUID lesson_id FK
+        VARCHAR filename
+        VARCHAR content_type
+        BIGINT size_bytes
+        VARCHAR storage_key UK
+        VARCHAR checksum_sha256
+        UUID uploaded_by
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ updated_at
+    }
+    COURSE_OUTBOX_MESSAGES {
+        UUID id PK
+        VARCHAR topic
+        UUID aggregate_id
+        JSONB payload
+        JSONB headers
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ published_at
+        INTEGER attempts
+        TEXT last_error
+    }
+
+    %% Database: learning_db
+    LEARNING_COURSE_CACHE {
+        UUID course_id PK
+        VARCHAR title
+        VARCHAR status
+        UUID instructor_id
+        INTEGER max_enrollments
+        TIMESTAMPTZ published_at
+        JSONB lesson_ids
+        JSONB prerequisite_course_ids
+        INTEGER revision
+        INTEGER active_enrollments
+        TIMESTAMPTZ synced_at
+    }
+    LEARNING_STUDENT_DIRECTORY {
+        UUID user_id PK
+        VARCHAR full_name
+        TIMESTAMPTZ synced_at
+    }
+    LEARNING_ENROLLMENTS {
+        UUID id PK
+        UUID student_id
+        VARCHAR student_name
+        UUID course_id FK
+        enrollment_status status
+        TIMESTAMPTZ enrolled_at
+        TIMESTAMPTZ withdrawn_at
+        TIMESTAMPTZ completed_at
+        INTEGER lessons_completed
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ updated_at
+    }
+    LEARNING_LESSON_COMPLETIONS {
+        UUID enrollment_id PK
+        UUID lesson_id PK
+        TIMESTAMPTZ completed_at
+    }
+    LEARNING_PROCESSED_EVENTS {
+        UUID event_id PK
+        VARCHAR consumer_group PK
+        TIMESTAMPTZ processed_at
+    }
+    LEARNING_OUTBOX_MESSAGES {
+        UUID id PK
+        VARCHAR topic
+        UUID aggregate_id
+        JSONB payload
+        JSONB headers
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ published_at
+        INTEGER attempts
+        TEXT last_error
+    }
+
+    %% Database: notification_db
+    NOTIFICATION_RECIPIENTS {
+        UUID user_id PK
+        VARCHAR email
+        VARCHAR full_name
+        TIMESTAMPTZ synced_at
+    }
+    NOTIFICATION_NOTIFICATIONS {
+        UUID id PK
+        UUID user_id
+        notification_kind kind
+        VARCHAR subject
+        TEXT body
+        delivery_status status
+        UUID source_event_id
+        INTEGER attempts
+        TEXT last_error
+        TIMESTAMPTZ sent_at
+        TIMESTAMPTZ read_at
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ updated_at
+    }
+    NOTIFICATION_PROCESSED_EVENTS {
+        UUID event_id PK
+        VARCHAR consumer_group PK
+        TIMESTAMPTZ processed_at
+    }
+    NOTIFICATION_OUTBOX_MESSAGES {
+        UUID id PK
+        VARCHAR topic
+        UUID aggregate_id
+        JSONB payload
+        JSONB headers
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ published_at
+        INTEGER attempts
+        TEXT last_error
+    }
+
+    %% Database: analytics_db
+    ANALYTICS_USER_FACTS {
+        UUID user_id PK
+        VARCHAR role
+        TIMESTAMPTZ registered_at
+        TIMESTAMPTZ as_of
+    }
+    ANALYTICS_COURSE_FACTS {
+        UUID course_id PK
+        VARCHAR title
+        UUID instructor_id
+        VARCHAR status
+        TIMESTAMPTZ published_at
+        INTEGER revision
+        TIMESTAMPTZ as_of
+    }
+    ANALYTICS_ENROLLMENT_FACTS {
+        UUID enrollment_id PK
+        UUID course_id
+        UUID student_id
+        VARCHAR status
+        TIMESTAMPTZ enrolled_at
+        TIMESTAMPTZ withdrawn_at
+        TIMESTAMPTZ completed_at
+        INTEGER lessons_total
+        INTEGER lessons_completed
+        TIMESTAMPTZ as_of
+    }
+    ANALYTICS_FAILURE_RECORDS {
+        UUID id PK
+        VARCHAR source
+        VARCHAR service
+        VARCHAR subject
+        VARCHAR reference_id
+        VARCHAR step
+        TEXT error
+        TIMESTAMPTZ occurred_at
+    }
+    ANALYTICS_PROCESSED_EVENTS {
+        UUID event_id PK
+        VARCHAR consumer_group PK
+        TIMESTAMPTZ processed_at
+    }
+
+    IDENTITY_USERS ||--o{ IDENTITY_REFRESH_TOKENS : owns
+    IDENTITY_REFRESH_TOKENS o|--o{ IDENTITY_REFRESH_TOKENS : replaces
+    COURSE_COURSES ||--o{ COURSE_PREREQUISITES : requires
+    COURSE_COURSES ||--o{ COURSE_PREREQUISITES : is_prerequisite_of
+    COURSE_COURSES ||--o{ COURSE_MODULES : contains
+    COURSE_COURSES ||--o{ COURSE_LESSONS : contains
+    COURSE_MODULES ||--o{ COURSE_LESSONS : contains
+    COURSE_COURSES ||--o{ COURSE_PUBLISH_RUNS : has_runs
+    COURSE_COURSES ||--o{ COURSE_ASSETS : has_assets
+    COURSE_LESSONS o|--o{ COURSE_ASSETS : has_attachments
+    LEARNING_COURSE_CACHE ||--o{ LEARNING_ENROLLMENTS : cached_course
+    LEARNING_ENROLLMENTS ||--o{ LEARNING_LESSON_COMPLETIONS : tracks
+
+    %% Cross-database UUID references (not database foreign keys):
+    %% course.courses.instructor_id -> identity.users.id
+    %% course.publish_runs.requested_by -> identity.users.id
+    %% course.assets.uploaded_by -> identity.users.id
+    %% learning.course_cache.course_id/instructor_id <- course.courses
+    %% learning.course_cache.lesson_ids -> course.lessons; learning.enrollments.student_id -> identity.users.id
+    %% learning.course_cache.prerequisite_course_ids <- course.course_prerequisites (course.*.v1 snapshot)
+    %% learning.student_directory.user_id -> identity.users.id
+    %% learning.lesson_completions.lesson_id -> course.lessons.id
+    %% notification.recipients.user_id/notifications.user_id -> identity.users.id
+    %% analytics user/course/enrollment fact IDs refer to the respective source service IDs.
+    %% Every inbox/outbox and analytics fact is service-local; event payloads are JSONB.
+    %% course_prerequisites: PK (course_id, prerequisite_course_id), CHECK course_id <> prerequisite_course_id.
+    %% Additional uniqueness: course_modules(course_id, position), lessons(module_id, position),
+    %% enrollments(student_id, course_id) when status <> withdrawn, notifications(source_event_id, kind).

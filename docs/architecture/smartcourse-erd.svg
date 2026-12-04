@@ -1,0 +1,397 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2930" height="2193" viewBox="0 0 2930 2193">
+<defs>
+  <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#182b3a" flood-opacity="0.13"/></filter>
+  <marker id="end-dot" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5"><circle cx="3.5" cy="3.5" r="2.3" fill="#526779"/></marker>
+</defs>
+<style>
+  text { font-family: Arial, Helvetica, sans-serif; fill: #203344; }
+  .title { font-size: 30px; font-weight: 700; }
+  .subtitle { font-size: 14px; fill: #526779; }
+  .service { font-size: 20px; font-weight: 700; fill: #fff; }
+  .db { font-size: 12px; fill: #e8f0f7; }
+  .entity { font-size: 15px; font-weight: 700; fill: #fff; }
+  .field { font-size: 12px; }
+  .key { font-size: 10px; font-weight: 700; fill: #38536a; }
+  .note-title { font-size: 15px; font-weight: 700; }
+  .note { font-size: 12px; }
+  .edge { stroke: #526779; stroke-width: 1.7; fill: none; marker-end: url(#end-dot); }
+</style>
+<rect width="2930" height="2193" fill="#f5f8fb"/>
+<text x="40" y="46" class="title">SmartCourse — Database ERD</text>
+<text x="40" y="72" class="subtitle">Current PostgreSQL schemas • five isolated service databases • generated from service migrations and SQLAlchemy models</text>
+<text x="40" y="96" class="subtitle">Solid connectors are enforced foreign keys. Cross-database UUID references are logical only and are listed below.</text>
+<rect x="40" y="112" width="550" height="1745" rx="12" fill="#eaf0f5" stroke="#d6e0e8"/>
+<rect x="40" y="112" width="550" height="44" rx="12" fill="#286090"/>
+<rect x="40" y="144" width="550" height="12" fill="#286090"/>
+<text x="58" y="140" class="service">identity service</text>
+<text x="572" y="139" class="db" text-anchor="end">PostgreSQL database: identity_db</text>
+<rect x="610" y="112" width="550" height="1745" rx="12" fill="#eaf0f5" stroke="#d6e0e8"/>
+<rect x="610" y="112" width="550" height="44" rx="12" fill="#287d68"/>
+<rect x="610" y="144" width="550" height="12" fill="#287d68"/>
+<text x="628" y="140" class="service">course service</text>
+<text x="1142" y="139" class="db" text-anchor="end">PostgreSQL database: course_db</text>
+<rect x="1180" y="112" width="550" height="1745" rx="12" fill="#eaf0f5" stroke="#d6e0e8"/>
+<rect x="1180" y="112" width="550" height="44" rx="12" fill="#7055a3"/>
+<rect x="1180" y="144" width="550" height="12" fill="#7055a3"/>
+<text x="1198" y="140" class="service">learning service</text>
+<text x="1712" y="139" class="db" text-anchor="end">PostgreSQL database: learning_db</text>
+<rect x="1750" y="112" width="550" height="1745" rx="12" fill="#eaf0f5" stroke="#d6e0e8"/>
+<rect x="1750" y="112" width="550" height="44" rx="12" fill="#b26b20"/>
+<rect x="1750" y="144" width="550" height="12" fill="#b26b20"/>
+<text x="1768" y="140" class="service">notification service</text>
+<text x="2282" y="139" class="db" text-anchor="end">PostgreSQL database: notification_db</text>
+<rect x="2320" y="112" width="550" height="1745" rx="12" fill="#eaf0f5" stroke="#d6e0e8"/>
+<rect x="2320" y="112" width="550" height="44" rx="12" fill="#3b718c"/>
+<rect x="2320" y="144" width="550" height="12" fill="#3b718c"/>
+<text x="2338" y="140" class="service">analytics service</text>
+<text x="2852" y="139" class="db" text-anchor="end">PostgreSQL database: analytics_db</text>
+<path class="edge" d="M 152 263.0 H 54 V 494.5 H 152"/>
+<text x="109" y="259.0" class="key">1</text>
+<text x="109" y="490.5" class="key">0..*</text>
+<path class="edge" d="M 722 291.5 H 624 V 494.5 H 722"/>
+<text x="679" y="287.5" class="key">1</text>
+<text x="679" y="490.5" class="key">0..*</text>
+<path class="edge" d="M 722 291.5 H 634 V 659.5 H 722"/>
+<text x="679" y="655.5" class="key">0..*</text>
+<path class="edge" d="M 722 291.5 H 644 V 891.0 H 722"/>
+<text x="679" y="887.0" class="key">0..*</text>
+<path class="edge" d="M 722 659.5 H 624 V 891.0 H 722"/>
+<text x="679" y="669.5" class="key">1</text>
+<path class="edge" d="M 722 291.5 H 654 V 1170.0 H 722"/>
+<text x="679" y="1166.0" class="key">0..*</text>
+<path class="edge" d="M 722 291.5 H 664 V 1458.5 H 722"/>
+<text x="679" y="1454.5" class="key">0..*</text>
+<path class="edge" d="M 722 891.0 H 624 V 1458.5 H 722"/>
+<text x="679" y="901.0" class="key">0..1</text>
+<path class="edge" d="M 1292 291.5 H 1194 V 697.5 H 1292"/>
+<text x="1249" y="287.5" class="key">1</text>
+<text x="1249" y="693.5" class="key">0..*</text>
+<path class="edge" d="M 1292 697.5 H 1194 V 900.5 H 1292"/>
+<text x="1249" y="707.5" class="key">1</text>
+<text x="1249" y="896.5" class="key">0..*</text>
+<path class="edge" d="M 582 437 C 617 437, 617 462, 582 462"/>
+<text x="586" y="454" class="key">self FK</text>
+<path class="edge" d="M 1152 291.5 H 1176 V 509.0 H 1152"/>
+<text x="1156" y="287.5" class="key">1</text>
+<text x="1156" y="505.0" class="key">0..*</text>
+<text x="1148" y="435" class="key" text-anchor="end">prerequisite_course_id → courses.id</text>
+<g filter="url(#shadow)"><rect x="152" y="164" width="430" height="198" rx="7" fill="#fff" stroke="#c9d5df"/>
+<path d="M 159 164 H 575 Q 582 164 582 171 V 198 H 152 V 171 Q 152 164 159 164" fill="#286090"/>
+<text x="164" y="186" class="entity">users</text></g>
+<text x="164" y="215" class="field">UUID <tspan font-weight="600">id</tspan></text>
+<text x="548" y="215" class="key">PK</text>
+<text x="164" y="234" class="field">VARCHAR <tspan font-weight="600">email</tspan></text>
+<text x="548" y="234" class="key">UK</text>
+<text x="164" y="253" class="field">VARCHAR <tspan font-weight="600">hashed_password</tspan></text>
+<text x="164" y="272" class="field">VARCHAR <tspan font-weight="600">full_name</tspan></text>
+<text x="164" y="291" class="field">user_role <tspan font-weight="600">role</tspan></text>
+<text x="164" y="310" class="field">BOOLEAN <tspan font-weight="600">is_active</tspan></text>
+<text x="164" y="329" class="field">TIMESTAMPTZ <tspan font-weight="600">created_at</tspan></text>
+<text x="164" y="348" class="field">TIMESTAMPTZ <tspan font-weight="600">updated_at</tspan></text>
+<g filter="url(#shadow)"><rect x="152" y="386" width="430" height="217" rx="7" fill="#fff" stroke="#c9d5df"/>
+<path d="M 159 386 H 575 Q 582 386 582 393 V 420 H 152 V 393 Q 152 386 159 386" fill="#286090"/>
+<text x="164" y="408" class="entity">refresh_tokens</text></g>
+<text x="164" y="437" class="field">UUID <tspan font-weight="600">id</tspan></text>
+<text x="548" y="437" class="key">PK</text>
+<text x="164" y="456" class="field">UUID <tspan font-weight="600">user_id</tspan></text>
+<text x="548" y="456" class="key">FK</text>
+<text x="164" y="475" class="field">UUID <tspan font-weight="600">family_id</tspan></text>
+<text x="164" y="494" class="field">VARCHAR <tspan font-weight="600">token_hash</tspan></text>
+<text x="548" y="494" class="key">UK</text>
+<text x="164" y="513" class="field">TIMESTAMPTZ <tspan font-weight="600">expires_at</tspan></text>
+<text x="164" y="532" class="field">TIMESTAMPTZ <tspan font-weight="600">revoked_at</tspan></text>
+<text x="164" y="551" class="field">UUID <tspan font-weight="600">replaced_by_id</tspan></text>
+<text x="548" y="551" class="key">FK</text>
+<text x="164" y="570" class="field">TIMESTAMPTZ <tspan font-weight="600">created_at</tspan></text>
+<text x="164" y="589" class="field">TIMESTAMPTZ <tspan font-weight="600">updated_at</tspan></text>
+<g filter="url(#shadow)"><rect x="152" y="627" width="430" height="217" rx="7" fill="#fff" stroke="#c9d5df"/>
+<path d="M 159 627 H 575 Q 582 627 582 634 V 661 H 152 V 634 Q 152 627 159 627" fill="#286090"/>
+<text x="164" y="649" class="entity">outbox_messages</text></g>
+<text x="164" y="678" class="field">UUID <tspan font-weight="600">id</tspan></text>
+<text x="548" y="678" class="key">PK</text>
+<text x="164" y="697" class="field">VARCHAR <tspan font-weight="600">topic</tspan></text>
+<text x="164" y="716" class="field">UUID <tspan font-weight="600">aggregate_id</tspan></text>
+<text x="164" y="735" class="field">JSONB <tspan font-weight="600">payload</tspan></text>
+<text x="164" y="754" class="field">JSONB <tspan font-weight="600">headers</tspan></text>
+<text x="164" y="773" class="field">TIMESTAMPTZ <tspan font-weight="600">created_at</tspan></text>
+<text x="164" y="792" class="field">TIMESTAMPTZ <tspan font-weight="600">published_at</tspan></text>
+<text x="164" y="811" class="field">INTEGER <tspan font-weight="600">attempts</tspan></text>
+<text x="164" y="830" class="field">TEXT <tspan font-weight="600">last_error</tspan></text>
+<g filter="url(#shadow)"><rect x="722" y="164" width="430" height="255" rx="7" fill="#fff" stroke="#c9d5df"/>
+<path d="M 729 164 H 1145 Q 1152 164 1152 171 V 198 H 722 V 171 Q 722 164 729 164" fill="#287d68"/>
+<text x="734" y="186" class="entity">courses</text></g>
+<text x="734" y="215" class="field">UUID <tspan font-weight="600">id</tspan></text>
+<text x="1118" y="215" class="key">PK</text>
+<text x="734" y="234" class="field">VARCHAR <tspan font-weight="600">title</tspan></text>
+<text x="734" y="253" class="field">TEXT <tspan font-weight="600">description</tspan></text>
+<text x="734" y="272" class="field">course_level <tspan font-weight="600">level</tspan></text>
+<text x="734" y="291" class="field">course_status <tspan font-weight="600">status</tspan></text>
+<text x="734" y="310" class="field">UUID <tspan font-weight="600">instructor_id</tspan></text>
+<text x="734" y="329" class="field">INTEGER <tspan font-weight="600">max_enrollments</tspan></text>
+<text x="734" y="348" class="field">INTEGER <tspan font-weight="600">revision</tspan></text>
+<text x="734" y="367" class="field">TIMESTAMPTZ <tspan font-weight="600">published_at</tspan></text>
+<text x="734" y="386" class="field">TIMESTAMPTZ <tspan font-weight="600">created_at</tspan></text>
+<text x="734" y="405" class="field">TIMESTAMPTZ <tspan font-weight="600">updated_at</tspan></text>
+<g filter="url(#shadow)"><rect x="722" y="443" width="430" height="103" rx="7" fill="#fff" stroke="#c9d5df"/>
+<path d="M 729 443 H 1145 Q 1152 443 1152 450 V 477 H 722 V 450 Q 722 443 729 443" fill="#287d68"/>
+<text x="734" y="465" class="entity">course_prerequisites</text></g>
+<text x="734" y="494" class="field">UUID <tspan font-weight="600">course_id</tspan></text>
+<text x="1102" y="494" class="key">PK FK</text>
+<text x="734" y="513" class="field">UUID <tspan font-weight="600">prerequisite_course_id</tspan></text>
+<text x="1102" y="513" class="key">PK FK</text>
+<text x="734" y="532" class="field">TIMESTAMPTZ <tspan font-weight="600">created_at</tspan></text>
+<g filter="url(#shadow)"><rect x="722" y="570" width="430" height="179" rx="7" fill="#fff" stroke="#c9d5df"/>
+<path d="M 729 570 H 1145 Q 1152 570 1152 577 V 604 H 722 V 577 Q 722 570 729 570" fill="#287d68"/>
+<text x="734" y="592" class="entity">course_modules</text></g>
+<text x="734" y="621" class="field">UUID <tspan font-weight="600">id</tspan></text>
+<text x="1118" y="621" class="key">PK</text>
+<text x="734" y="640" class="field">UUID <tspan font-weight="600">course_id</tspan></text>
+<text x="1118" y="640" class="key">FK</text>
+<text x="734" y="659" class="field">VARCHAR <tspan font-weight="600">title</tspan></text>
+<text x="734" y="678" class="field">TEXT <tspan font-weight="600">description</tspan></text>
+<text x="734" y="697" class="field">INTEGER <tspan font-weight="600">position</tspan></text>
+<text x="734" y="716" class="field">TIMESTAMPTZ <tspan font-weight="600">created_at</tspan></text>
+<text x="734" y="735" class="field">TIMESTAMPTZ <tspan font-weight="600">updated_at</tspan></text>
+<g filter="url(#shadow)"><rect x="722" y="773" width="430" height="236" rx="7" fill="#fff" stroke="#c9d5df"/>
+<path d="M 729 773 H 1145 Q 1152 773 1152 780 V 807 H 722 V 780 Q 722 773 729 773" fill="#287d68"/>
+<text x="734" y="795" class="entity">lessons</text></g>
+<text x="734" y="824" class="field">UUID <tspan font-weight="600">id</tspan></text>
+<text x="1118" y="824" class="key">PK</text>
+<text x="734" y="843" class="field">UUID <tspan font-weight="600">module_id</tspan></text>
+<text x="1118" y="843" class="key">FK</text>
+<text x="734" y="862" class="field">UUID <tspan font-weight="600">course_id</tspan></text>
+<text x="1118" y="862" class="key">FK</text>
+<text x="734" y="881" class="field">VARCHAR <tspan font-weight="600">title</tspan></text>
+<text x="734" y="900" class="field">lesson_type <tspan font-weight="600">lesson_type</tspan></text>
+<text x="734" y="919" class="field">JSONB <tspan font-weight="600">body</tspan></text>
+<text x="734" y="938" class="field">INTEGER <tspan font-weight="600">duration_minutes</tspan></text>
+<text x="734" y="957" class="field">INTEGER <tspan font-weight="600">position</tspan></text>
+<text x="734" y="976" class="field">TIMESTAMPTZ <tspan font-weight="600">created_at</tspan></text>
+<text x="734" y="995" class="field">TIMESTAMPTZ <tspan font-weight="600">updated_at</tspan></text>
+<g filter="url(#shadow)"><rect x="722" y="1033" width="430" height="274" rx="7" fill="#fff" stroke="#c9d5df"/>
+<path d="M 729 1033 H 1145 Q 1152 1033 1152 1040 V 1067 H 722 V 1040 Q 722 1033 729 1033" fill="#287d68"/>
+<text x="734" y="1055" class="entity">publish_runs</text></g>
+<text x="734" y="1084" class="field">UUID <tspan font-weight="600">id</tspan></text>
+<text x="1118" y="1084" class="key">PK</text>
+<text x="734" y="1103" class="field">UUID <tspan font-weight="600">course_id</tspan></text>
+<text x="1118" y="1103" class="key">FK</text>
+<text x="734" y="1122" class="field">UUID <tspan font-weight="600">requested_by</tspan></text>
+<text x="734" y="1141" class="field">publish_run_status <tspan font-weight="600">status</tspan></text>
+<text x="734" y="1160" class="field">VARCHAR <tspan font-weight="600">workflow_id</tspan></text>
+<text x="734" y="1179" class="field">JSONB <tspan font-weight="600">steps</tspan></text>
+<text x="734" y="1198" class="field">VARCHAR <tspan font-weight="600">failed_step</tspan></text>
+<text x="734" y="1217" class="field">TEXT <tspan font-weight="600">error</tspan></text>
+<text x="734" y="1236" class="field">TIMESTAMPTZ <tspan font-weight="600">started_at</tspan></text>
+<text x="734" y="1255" class="field">TIMESTAMPTZ <tspan font-weight="600">finished_at</tspan></text>
+<text x="734" y="1274" class="field">TIMESTAMPTZ <tspan font-weight="600">created_at</tspan></text>
+<text x="734" y="1293" class="field">TIMESTAMPTZ <tspan font-weight="600">updated_at</tspan></text>
+<g filter="url(#shadow)"><rect x="722" y="1331" width="430" height="255" rx="7" fill="#fff" stroke="#c9d5df"/>
+<path d="M 729 1331 H 1145 Q 1152 1331 1152 1338 V 1365 H 722 V 1338 Q 722 1331 729 1331" fill="#287d68"/>
+<text x="734" y="1353" class="entity">assets</text></g>
+<text x="734" y="1382" class="field">UUID <tspan font-weight="600">id</tspan></text>
+<text x="1118" y="1382" class="key">PK</text>
+<text x="734" y="1401" class="field">UUID <tspan font-weight="600">course_id</tspan></text>
+<text x="1118" y="1401" class="key">FK</text>
+<text x="734" y="1420" class="field">UUID <tspan font-weight="600">lesson_id</tspan></text>
+<text x="1118" y="1420" class="key">FK</text>
+<text x="734" y="1439" class="field">VARCHAR <tspan font-weight="600">filename</tspan></text>
+<text x="734" y="1458" class="field">VARCHAR <tspan font-weight="600">content_type</tspan></text>
+<text x="734" y="1477" class="field">BIGINT <tspan font-weight="600">size_bytes</tspan></text>
+<text x="734" y="1496" class="field">VARCHAR <tspan font-weight="600">storage_key</tspan></text>
+<text x="1118" y="1496" class="key">UK</text>
+<text x="734" y="1515" class="field">VARCHAR <tspan font-weight="600">checksum_sha256</tspan></text>
+<text x="734" y="1534" class="field">UUID <tspan font-weight="600">uploaded_by</tspan></text>
+<text x="734" y="1553" class="field">TIMESTAMPTZ <tspan font-weight="600">created_at</tspan></text>
+<text x="734" y="1572" class="field">TIMESTAMPTZ <tspan font-weight="600">updated_at</tspan></text>
+<g filter="url(#shadow)"><rect x="722" y="1610" width="430" height="217" rx="7" fill="#fff" stroke="#c9d5df"/>
+<path d="M 729 1610 H 1145 Q 1152 1610 1152 1617 V 1644 H 722 V 1617 Q 722 1610 729 1610" fill="#287d68"/>
+<text x="734" y="1632" class="entity">outbox_messages</text></g>
+<text x="734" y="1661" class="field">UUID <tspan font-weight="600">id</tspan></text>
+<text x="1118" y="1661" class="key">PK</text>
+<text x="734" y="1680" class="field">VARCHAR <tspan font-weight="600">topic</tspan></text>
+<text x="734" y="1699" class="field">UUID <tspan font-weight="600">aggregate_id</tspan></text>
+<text x="734" y="1718" class="field">JSONB <tspan font-weight="600">payload</tspan></text>
+<text x="734" y="1737" class="field">JSONB <tspan font-weight="600">headers</tspan></text>
+<text x="734" y="1756" class="field">TIMESTAMPTZ <tspan font-weight="600">created_at</tspan></text>
+<text x="734" y="1775" class="field">TIMESTAMPTZ <tspan font-weight="600">published_at</tspan></text>
+<text x="734" y="1794" class="field">INTEGER <tspan font-weight="600">attempts</tspan></text>
+<text x="734" y="1813" class="field">TEXT <tspan font-weight="600">last_error</tspan></text>
+<g filter="url(#shadow)"><rect x="1292" y="164" width="430" height="255" rx="7" fill="#fff" stroke="#c9d5df"/>
+<path d="M 1299 164 H 1715 Q 1722 164 1722 171 V 198 H 1292 V 171 Q 1292 164 1299 164" fill="#7055a3"/>
+<text x="1304" y="186" class="entity">course_cache</text></g>
+<text x="1304" y="215" class="field">UUID <tspan font-weight="600">course_id</tspan></text>
+<text x="1688" y="215" class="key">PK</text>
+<text x="1304" y="234" class="field">VARCHAR <tspan font-weight="600">title</tspan></text>
+<text x="1304" y="253" class="field">VARCHAR <tspan font-weight="600">status</tspan></text>
+<text x="1304" y="272" class="field">UUID <tspan font-weight="600">instructor_id</tspan></text>
+<text x="1304" y="291" class="field">INTEGER <tspan font-weight="600">max_enrollments</tspan></text>
+<text x="1304" y="310" class="field">TIMESTAMPTZ <tspan font-weight="600">published_at</tspan></text>
+<text x="1304" y="329" class="field">JSONB <tspan font-weight="600">lesson_ids</tspan></text>
+<text x="1304" y="348" class="field">JSONB <tspan font-weight="600">prerequisite_course_ids</tspan></text>
+<text x="1304" y="367" class="field">INTEGER <tspan font-weight="600">revision</tspan></text>
+<text x="1304" y="386" class="field">INTEGER <tspan font-weight="600">active_enrollments</tspan></text>
+<text x="1304" y="405" class="field">TIMESTAMPTZ <tspan font-weight="600">synced_at</tspan></text>
+<g filter="url(#shadow)"><rect x="1292" y="443" width="430" height="103" rx="7" fill="#fff" stroke="#c9d5df"/>
+<path d="M 1299 443 H 1715 Q 1722 443 1722 450 V 477 H 1292 V 450 Q 1292 443 1299 443" fill="#7055a3"/>
+<text x="1304" y="465" class="entity">student_directory</text></g>
+<text x="1304" y="494" class="field">UUID <tspan font-weight="600">user_id</tspan></text>
+<text x="1688" y="494" class="key">PK</text>
+<text x="1304" y="513" class="field">VARCHAR <tspan font-weight="600">full_name</tspan></text>
+<text x="1304" y="532" class="field">TIMESTAMPTZ <tspan font-weight="600">synced_at</tspan></text>
+<g filter="url(#shadow)"><rect x="1292" y="570" width="430" height="255" rx="7" fill="#fff" stroke="#c9d5df"/>
+<path d="M 1299 570 H 1715 Q 1722 570 1722 577 V 604 H 1292 V 577 Q 1292 570 1299 570" fill="#7055a3"/>
+<text x="1304" y="592" class="entity">enrollments</text></g>
+<text x="1304" y="621" class="field">UUID <tspan font-weight="600">id</tspan></text>
+<text x="1688" y="621" class="key">PK</text>
+<text x="1304" y="640" class="field">UUID <tspan font-weight="600">student_id</tspan></text>
+<text x="1304" y="659" class="field">VARCHAR <tspan font-weight="600">student_name</tspan></text>
+<text x="1304" y="678" class="field">UUID <tspan font-weight="600">course_id</tspan></text>
+<text x="1688" y="678" class="key">FK</text>
+<text x="1304" y="697" class="field">enrollment_status <tspan font-weight="600">status</tspan></text>
+<text x="1304" y="716" class="field">TIMESTAMPTZ <tspan font-weight="600">enrolled_at</tspan></text>
+<text x="1304" y="735" class="field">TIMESTAMPTZ <tspan font-weight="600">withdrawn_at</tspan></text>
+<text x="1304" y="754" class="field">TIMESTAMPTZ <tspan font-weight="600">completed_at</tspan></text>
+<text x="1304" y="773" class="field">INTEGER <tspan font-weight="600">lessons_completed</tspan></text>
+<text x="1304" y="792" class="field">TIMESTAMPTZ <tspan font-weight="600">created_at</tspan></text>
+<text x="1304" y="811" class="field">TIMESTAMPTZ <tspan font-weight="600">updated_at</tspan></text>
+<g filter="url(#shadow)"><rect x="1292" y="849" width="430" height="103" rx="7" fill="#fff" stroke="#c9d5df"/>
+<path d="M 1299 849 H 1715 Q 1722 849 1722 856 V 883 H 1292 V 856 Q 1292 849 1299 849" fill="#7055a3"/>
+<text x="1304" y="871" class="entity">lesson_completions</text></g>
+<text x="1304" y="900" class="field">UUID <tspan font-weight="600">enrollment_id</tspan></text>
+<text x="1688" y="900" class="key">PK</text>
+<text x="1304" y="919" class="field">UUID <tspan font-weight="600">lesson_id</tspan></text>
+<text x="1688" y="919" class="key">PK</text>
+<text x="1304" y="938" class="field">TIMESTAMPTZ <tspan font-weight="600">completed_at</tspan></text>
+<g filter="url(#shadow)"><rect x="1292" y="976" width="430" height="103" rx="7" fill="#fff" stroke="#c9d5df"/>
+<path d="M 1299 976 H 1715 Q 1722 976 1722 983 V 1010 H 1292 V 983 Q 1292 976 1299 976" fill="#7055a3"/>
+<text x="1304" y="998" class="entity">processed_events</text></g>
+<text x="1304" y="1027" class="field">UUID <tspan font-weight="600">event_id</tspan></text>
+<text x="1688" y="1027" class="key">PK</text>
+<text x="1304" y="1046" class="field">VARCHAR <tspan font-weight="600">consumer_group</tspan></text>
+<text x="1688" y="1046" class="key">PK</text>
+<text x="1304" y="1065" class="field">TIMESTAMPTZ <tspan font-weight="600">processed_at</tspan></text>
+<g filter="url(#shadow)"><rect x="1292" y="1103" width="430" height="217" rx="7" fill="#fff" stroke="#c9d5df"/>
+<path d="M 1299 1103 H 1715 Q 1722 1103 1722 1110 V 1137 H 1292 V 1110 Q 1292 1103 1299 1103" fill="#7055a3"/>
+<text x="1304" y="1125" class="entity">outbox_messages</text></g>
+<text x="1304" y="1154" class="field">UUID <tspan font-weight="600">id</tspan></text>
+<text x="1688" y="1154" class="key">PK</text>
+<text x="1304" y="1173" class="field">VARCHAR <tspan font-weight="600">topic</tspan></text>
+<text x="1304" y="1192" class="field">UUID <tspan font-weight="600">aggregate_id</tspan></text>
+<text x="1304" y="1211" class="field">JSONB <tspan font-weight="600">payload</tspan></text>
+<text x="1304" y="1230" class="field">JSONB <tspan font-weight="600">headers</tspan></text>
+<text x="1304" y="1249" class="field">TIMESTAMPTZ <tspan font-weight="600">created_at</tspan></text>
+<text x="1304" y="1268" class="field">TIMESTAMPTZ <tspan font-weight="600">published_at</tspan></text>
+<text x="1304" y="1287" class="field">INTEGER <tspan font-weight="600">attempts</tspan></text>
+<text x="1304" y="1306" class="field">TEXT <tspan font-weight="600">last_error</tspan></text>
+<g filter="url(#shadow)"><rect x="1862" y="164" width="430" height="122" rx="7" fill="#fff" stroke="#c9d5df"/>
+<path d="M 1869 164 H 2285 Q 2292 164 2292 171 V 198 H 1862 V 171 Q 1862 164 1869 164" fill="#b26b20"/>
+<text x="1874" y="186" class="entity">recipients</text></g>
+<text x="1874" y="215" class="field">UUID <tspan font-weight="600">user_id</tspan></text>
+<text x="2258" y="215" class="key">PK</text>
+<text x="1874" y="234" class="field">VARCHAR <tspan font-weight="600">email</tspan></text>
+<text x="1874" y="253" class="field">VARCHAR <tspan font-weight="600">full_name</tspan></text>
+<text x="1874" y="272" class="field">TIMESTAMPTZ <tspan font-weight="600">synced_at</tspan></text>
+<g filter="url(#shadow)"><rect x="1862" y="310" width="430" height="293" rx="7" fill="#fff" stroke="#c9d5df"/>
+<path d="M 1869 310 H 2285 Q 2292 310 2292 317 V 344 H 1862 V 317 Q 1862 310 1869 310" fill="#b26b20"/>
+<text x="1874" y="332" class="entity">notifications</text></g>
+<text x="1874" y="361" class="field">UUID <tspan font-weight="600">id</tspan></text>
+<text x="2258" y="361" class="key">PK</text>
+<text x="1874" y="380" class="field">UUID <tspan font-weight="600">user_id</tspan></text>
+<text x="1874" y="399" class="field">notification_kind <tspan font-weight="600">kind</tspan></text>
+<text x="1874" y="418" class="field">VARCHAR <tspan font-weight="600">subject</tspan></text>
+<text x="1874" y="437" class="field">TEXT <tspan font-weight="600">body</tspan></text>
+<text x="1874" y="456" class="field">delivery_status <tspan font-weight="600">status</tspan></text>
+<text x="1874" y="475" class="field">UUID <tspan font-weight="600">source_event_id</tspan></text>
+<text x="1874" y="494" class="field">INTEGER <tspan font-weight="600">attempts</tspan></text>
+<text x="1874" y="513" class="field">TEXT <tspan font-weight="600">last_error</tspan></text>
+<text x="1874" y="532" class="field">TIMESTAMPTZ <tspan font-weight="600">sent_at</tspan></text>
+<text x="1874" y="551" class="field">TIMESTAMPTZ <tspan font-weight="600">read_at</tspan></text>
+<text x="1874" y="570" class="field">TIMESTAMPTZ <tspan font-weight="600">created_at</tspan></text>
+<text x="1874" y="589" class="field">TIMESTAMPTZ <tspan font-weight="600">updated_at</tspan></text>
+<g filter="url(#shadow)"><rect x="1862" y="627" width="430" height="103" rx="7" fill="#fff" stroke="#c9d5df"/>
+<path d="M 1869 627 H 2285 Q 2292 627 2292 634 V 661 H 1862 V 634 Q 1862 627 1869 627" fill="#b26b20"/>
+<text x="1874" y="649" class="entity">processed_events</text></g>
+<text x="1874" y="678" class="field">UUID <tspan font-weight="600">event_id</tspan></text>
+<text x="2258" y="678" class="key">PK</text>
+<text x="1874" y="697" class="field">VARCHAR <tspan font-weight="600">consumer_group</tspan></text>
+<text x="2258" y="697" class="key">PK</text>
+<text x="1874" y="716" class="field">TIMESTAMPTZ <tspan font-weight="600">processed_at</tspan></text>
+<g filter="url(#shadow)"><rect x="1862" y="754" width="430" height="217" rx="7" fill="#fff" stroke="#c9d5df"/>
+<path d="M 1869 754 H 2285 Q 2292 754 2292 761 V 788 H 1862 V 761 Q 1862 754 1869 754" fill="#b26b20"/>
+<text x="1874" y="776" class="entity">outbox_messages</text></g>
+<text x="1874" y="805" class="field">UUID <tspan font-weight="600">id</tspan></text>
+<text x="2258" y="805" class="key">PK</text>
+<text x="1874" y="824" class="field">VARCHAR <tspan font-weight="600">topic</tspan></text>
+<text x="1874" y="843" class="field">UUID <tspan font-weight="600">aggregate_id</tspan></text>
+<text x="1874" y="862" class="field">JSONB <tspan font-weight="600">payload</tspan></text>
+<text x="1874" y="881" class="field">JSONB <tspan font-weight="600">headers</tspan></text>
+<text x="1874" y="900" class="field">TIMESTAMPTZ <tspan font-weight="600">created_at</tspan></text>
+<text x="1874" y="919" class="field">TIMESTAMPTZ <tspan font-weight="600">published_at</tspan></text>
+<text x="1874" y="938" class="field">INTEGER <tspan font-weight="600">attempts</tspan></text>
+<text x="1874" y="957" class="field">TEXT <tspan font-weight="600">last_error</tspan></text>
+<g filter="url(#shadow)"><rect x="2432" y="164" width="430" height="122" rx="7" fill="#fff" stroke="#c9d5df"/>
+<path d="M 2439 164 H 2855 Q 2862 164 2862 171 V 198 H 2432 V 171 Q 2432 164 2439 164" fill="#3b718c"/>
+<text x="2444" y="186" class="entity">user_facts</text></g>
+<text x="2444" y="215" class="field">UUID <tspan font-weight="600">user_id</tspan></text>
+<text x="2828" y="215" class="key">PK</text>
+<text x="2444" y="234" class="field">VARCHAR <tspan font-weight="600">role</tspan></text>
+<text x="2444" y="253" class="field">TIMESTAMPTZ <tspan font-weight="600">registered_at</tspan></text>
+<text x="2444" y="272" class="field">TIMESTAMPTZ <tspan font-weight="600">as_of</tspan></text>
+<g filter="url(#shadow)"><rect x="2432" y="310" width="430" height="179" rx="7" fill="#fff" stroke="#c9d5df"/>
+<path d="M 2439 310 H 2855 Q 2862 310 2862 317 V 344 H 2432 V 317 Q 2432 310 2439 310" fill="#3b718c"/>
+<text x="2444" y="332" class="entity">course_facts</text></g>
+<text x="2444" y="361" class="field">UUID <tspan font-weight="600">course_id</tspan></text>
+<text x="2828" y="361" class="key">PK</text>
+<text x="2444" y="380" class="field">VARCHAR <tspan font-weight="600">title</tspan></text>
+<text x="2444" y="399" class="field">UUID <tspan font-weight="600">instructor_id</tspan></text>
+<text x="2444" y="418" class="field">VARCHAR <tspan font-weight="600">status</tspan></text>
+<text x="2444" y="437" class="field">TIMESTAMPTZ <tspan font-weight="600">published_at</tspan></text>
+<text x="2444" y="456" class="field">INTEGER <tspan font-weight="600">revision</tspan></text>
+<text x="2444" y="475" class="field">TIMESTAMPTZ <tspan font-weight="600">as_of</tspan></text>
+<g filter="url(#shadow)"><rect x="2432" y="513" width="430" height="236" rx="7" fill="#fff" stroke="#c9d5df"/>
+<path d="M 2439 513 H 2855 Q 2862 513 2862 520 V 547 H 2432 V 520 Q 2432 513 2439 513" fill="#3b718c"/>
+<text x="2444" y="535" class="entity">enrollment_facts</text></g>
+<text x="2444" y="564" class="field">UUID <tspan font-weight="600">enrollment_id</tspan></text>
+<text x="2828" y="564" class="key">PK</text>
+<text x="2444" y="583" class="field">UUID <tspan font-weight="600">course_id</tspan></text>
+<text x="2444" y="602" class="field">UUID <tspan font-weight="600">student_id</tspan></text>
+<text x="2444" y="621" class="field">VARCHAR <tspan font-weight="600">status</tspan></text>
+<text x="2444" y="640" class="field">TIMESTAMPTZ <tspan font-weight="600">enrolled_at</tspan></text>
+<text x="2444" y="659" class="field">TIMESTAMPTZ <tspan font-weight="600">withdrawn_at</tspan></text>
+<text x="2444" y="678" class="field">TIMESTAMPTZ <tspan font-weight="600">completed_at</tspan></text>
+<text x="2444" y="697" class="field">INTEGER <tspan font-weight="600">lessons_total</tspan></text>
+<text x="2444" y="716" class="field">INTEGER <tspan font-weight="600">lessons_completed</tspan></text>
+<text x="2444" y="735" class="field">TIMESTAMPTZ <tspan font-weight="600">as_of</tspan></text>
+<g filter="url(#shadow)"><rect x="2432" y="773" width="430" height="198" rx="7" fill="#fff" stroke="#c9d5df"/>
+<path d="M 2439 773 H 2855 Q 2862 773 2862 780 V 807 H 2432 V 780 Q 2432 773 2439 773" fill="#3b718c"/>
+<text x="2444" y="795" class="entity">failure_records</text></g>
+<text x="2444" y="824" class="field">UUID <tspan font-weight="600">id</tspan></text>
+<text x="2828" y="824" class="key">PK</text>
+<text x="2444" y="843" class="field">VARCHAR <tspan font-weight="600">source</tspan></text>
+<text x="2444" y="862" class="field">VARCHAR <tspan font-weight="600">service</tspan></text>
+<text x="2444" y="881" class="field">VARCHAR <tspan font-weight="600">subject</tspan></text>
+<text x="2444" y="900" class="field">VARCHAR <tspan font-weight="600">reference_id</tspan></text>
+<text x="2444" y="919" class="field">VARCHAR <tspan font-weight="600">step</tspan></text>
+<text x="2444" y="938" class="field">TEXT <tspan font-weight="600">error</tspan></text>
+<text x="2444" y="957" class="field">TIMESTAMPTZ <tspan font-weight="600">occurred_at</tspan></text>
+<g filter="url(#shadow)"><rect x="2432" y="995" width="430" height="103" rx="7" fill="#fff" stroke="#c9d5df"/>
+<path d="M 2439 995 H 2855 Q 2862 995 2862 1002 V 1029 H 2432 V 1002 Q 2432 995 2439 995" fill="#3b718c"/>
+<text x="2444" y="1017" class="entity">processed_events</text></g>
+<text x="2444" y="1046" class="field">UUID <tspan font-weight="600">event_id</tspan></text>
+<text x="2828" y="1046" class="key">PK</text>
+<text x="2444" y="1065" class="field">VARCHAR <tspan font-weight="600">consumer_group</tspan></text>
+<text x="2828" y="1065" class="key">PK</text>
+<text x="2444" y="1084" class="field">TIMESTAMPTZ <tspan font-weight="600">processed_at</tspan></text>
+<text x="40" y="1901" class="note-title">Cross-service UUID references — event-synchronized, no database foreign key</text>
+<text x="48" y="1925" class="note">• identity.users → course.courses.instructor_id, course.publish_runs.requested_by, course.assets.uploaded_by</text>
+<text x="48" y="1947" class="note">• course.courses → learning.course_cache; course.lessons → learning.course_cache.lesson_ids and lesson_completions.lesson_id</text>
+<text x="48" y="1969" class="note">• course.course_prerequisites → learning.course_cache.prerequisite_course_ids (carried in every course.*.v1 snapshot); enrolment checks it against completed learning.enrollments</text>
+<text x="48" y="1991" class="note">• identity.users → learning.enrollments.student_id, learning.student_directory.user_id, notification.recipients.user_id, notification.notifications.user_id</text>
+<text x="48" y="2013" class="note">• identity.users / course.courses / learning.enrollments → corresponding analytics fact IDs (projections, not live FKs)</text>
+<text x="48" y="2035" class="note">• Each service owns its own outbox_messages table. learning, notification, and analytics each own processed_events.</text>
+<text x="48" y="2057" class="note">• PK = primary key • FK = foreign key • UK = unique • timestamps and key columns follow the current migrations.</text>
+<text x="48" y="2079" class="note">• Composite keys: course_prerequisites PK (course_id, prerequisite_course_id), both FKs to courses.id, CHECK course_id &lt;&gt; prerequisite_course_id.</text>
+<text x="48" y="2101" class="note">• Composite uniqueness: course_modules(course_id, position); lessons(module_id, position).</text>
+<text x="48" y="2123" class="note">• Partial uniqueness: enrollments(student_id, course_id) when status is not withdrawn.</text>
+<text x="48" y="2145" class="note">• notifications(source_event_id, kind) is unique to prevent duplicate event notifications.</text>
+</svg>

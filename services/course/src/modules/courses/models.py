@@ -105,6 +105,26 @@ class Course(Base, UUIDMixin, TimestampMixin):
     published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
 
 
+class CoursePrerequisite(Base):
+    """``course_id`` can't be enrolled in until the student has completed
+    ``prerequisite_course_id``. The set is replaced as a whole (PUT) and travels to
+    learning in every ``course.*.v1`` snapshot; learning enforces it at enrolment."""
+
+    __tablename__ = "course_prerequisites"
+    __table_args__ = (CheckConstraint("course_id <> prerequisite_course_id", name="not_self"),)
+
+    course_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("courses.id", ondelete="CASCADE"), primary_key=True
+    )
+    # Indexed: "which courses depend on this one" is asked on archive and cycle checks.
+    prerequisite_course_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("courses.id", ondelete="CASCADE"), primary_key=True, index=True
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=text("now()")
+    )
+
+
 class CourseModule(Base, UUIDMixin, TimestampMixin):
     __tablename__ = "course_modules"
     __table_args__ = (

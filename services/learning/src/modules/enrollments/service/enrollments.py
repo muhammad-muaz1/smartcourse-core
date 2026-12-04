@@ -5,6 +5,7 @@ Enrollment is ONE transaction with no network call (learning CLAUDE.md):
     SELECT course_cache … FOR UPDATE   status check; serialises enrolments per course
     INSERT enrollment                  duplicate → unique-index violation → 409
                                        progress initialised (lessons_completed = 0)
+    prerequisite check                 against this service's own completed enrollments
     seat check, active_enrollments += 1 under the same lock (full → whole tx rolls back)
     INSERT outbox enrollment.created.v1
 
@@ -22,6 +23,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from platform_core.exceptions import (
     BusinessRuleError,
     ConflictError,
+    FieldError,
     ForbiddenError,
     NotFoundError,
 )
@@ -47,6 +49,12 @@ class CourseNotFoundError(NotFoundError):
 
 class CourseNotEnrollableError(BusinessRuleError):
     code = "COURSE_NOT_ENROLLABLE"
+
+
+class PrerequisitesNotMetError(BusinessRuleError):
+    """``details`` lists each missing course: ``field`` = its id, ``message`` = its title."""
+
+    code = "PREREQUISITES_NOT_MET"
 
 
 class CourseFullError(ConflictError):
@@ -118,11 +126,54 @@ async def enroll(
         if _CURRENT_ENROLLMENT_INDEX in str(exc.orig):
             raise AlreadyEnrolledError() from exc
         raise
+    # After the insert (so ALREADY_ENROLLED wins), before the seat check; raising rolls
+    # the insert back.
+    await _ensure_prerequisites_met(session, course, student_id)
     if course.max_enrollments is not None and course.active_enrollments >= course.max_enrollments:
         raise CourseFullError()
     course.active_enrollments += 1
     await record_enrollment_event(session, enrollment, course, "enrollment.created.v1")
     return enrollment
+
+
+async def _missing_prerequisites(
+    session: AsyncSession, course: CourseCache, student_id: uuid.UUID
+) -> list[uuid.UUID]:
+    """Prerequisite course ids the student hasn't completed, in the course's order.
+    Completion records are learning's own — no call to course."""
+    required = [uuid.UUID(i) for i in course.prerequisite_course_ids]
+    if not required:
+        return []
+    completed = set(
+        (
+            await session.execute(
+                select(Enrollment.course_id).where(
+                    Enrollment.student_id == student_id,
+                    Enrollment.course_id.in_(required),
+                    Enrollment.status == EnrollmentStatus.COMPLETED,
+                )
+            )
+        ).scalars()
+    )
+    return [i for i in required if i not in completed]
+
+
+async def _ensure_prerequisites_met(
+    session: AsyncSession, course: CourseCache, student_id: uuid.UUID
+) -> None:
+    missing = await _missing_prerequisites(session, course, student_id)
+    if not missing:
+        return
+    rows = await session.execute(
+        select(CourseCache.course_id, CourseCache.title).where(CourseCache.course_id.in_(missing))
+    )
+    # list(): dict() on a Result treats it as a mapping (it has .keys()) and breaks.
+    titles = dict(list(rows.tuples()))
+    names = [titles.get(i, "a required course") for i in missing]
+    raise PrerequisitesNotMetError(
+        "Complete these courses before enrolling: " + ", ".join(names),
+        details=[FieldError(field=str(i), message=n) for i, n in zip(missing, names, strict=True)],
+    )
 
 
 async def withdraw(

@@ -1,7 +1,8 @@
 """Enrollments and their progress, plus the two local read models enrollment reads on its
 hot path instead of calling another service (CLAUDE.md §8):
 
-- ``course_cache``  — fed by ``course.*.v1``: status, seats, instructor, lesson list
+- ``course_cache``  — fed by ``course.*.v1``: status, seats, instructor, lesson list,
+  prerequisites
 - ``student_directory`` — fed by ``user.registered.v1``: a display name for rosters
 
 Progress lives with the enrollment because they are one aggregate: enrolling initialises
@@ -47,6 +48,10 @@ class CourseCache(Base):
     __table_args__ = (
         CheckConstraint("active_enrollments >= 0", name="active_enrollments_non_negative"),
         CheckConstraint("jsonb_typeof(lesson_ids) = 'array'", name="lesson_ids_is_array"),
+        CheckConstraint(
+            "jsonb_typeof(prerequisite_course_ids) = 'array'",
+            name="prerequisite_course_ids_is_array",
+        ),
     )
 
     course_id: Mapped[uuid.UUID] = mapped_column(primary_key=True)
@@ -57,6 +62,10 @@ class CourseCache(Base):
     published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
     # Every lesson id (as strings), in reading order, from the latest snapshot.
     lesson_ids: Mapped[list[str]] = mapped_column(
+        JSONB, default=list, server_default=text("'[]'::jsonb")
+    )
+    # Courses (ids as strings) the student must have completed before enrolling here.
+    prerequisite_course_ids: Mapped[list[str]] = mapped_column(
         JSONB, default=list, server_default=text("'[]'::jsonb")
     )
     # Course's revision of the snapshot held here; older events are ignored.

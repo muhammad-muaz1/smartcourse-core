@@ -65,6 +65,22 @@
           ],
           "default": null,
           "title": "Lesson Ids"
+        },
+        "prerequisite_course_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "format": "uuid",
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prerequisite Course Ids"
         }
       },
       "required": [

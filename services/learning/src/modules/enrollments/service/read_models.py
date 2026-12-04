@@ -32,6 +32,8 @@ async def apply_course_event(session: AsyncSession, event: CourseEventV1) -> boo
     # wiping the lesson list (and with it everyone's progress).
     if snapshot.lesson_ids is not None:
         values["lesson_ids"] = [str(lesson_id) for lesson_id in snapshot.lesson_ids]
+    if snapshot.prerequisite_course_ids is not None:
+        values["prerequisite_course_ids"] = [str(i) for i in snapshot.prerequisite_course_ids]
     insert_stmt = insert(CourseCache).values(
         course_id=snapshot.course_id, active_enrollments=0, **values
     )

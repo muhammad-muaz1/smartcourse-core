@@ -27,6 +27,7 @@ from src.modules.courses.schemas import (
     CoursePublic,
     LessonSummary,
     ModulePublic,
+    PrerequisiteSummary,
     validate_lesson_body,
 )
 from src.modules.courses.service.courses import (
@@ -36,6 +37,7 @@ from src.modules.courses.service.courses import (
     get_course_for_update,
     get_course_or_404,
 )
+from src.modules.courses.service.prerequisites import list_prerequisites
 
 
 class ModuleNotFoundError(NotFoundError):
@@ -99,7 +101,14 @@ async def module_tree(session: AsyncSession, course_id: uuid.UUID) -> list[Modul
 async def get_course_detail(session: AsyncSession, course_id: uuid.UUID) -> CourseDetail:
     course = await get_course_or_404(session, course_id)
     course_fields = CoursePublic.model_validate(course, from_attributes=True).model_dump()
-    return CourseDetail(**course_fields, modules=await module_tree(session, course_id))
+    prerequisites = await list_prerequisites(session, course_id)
+    return CourseDetail(
+        **course_fields,
+        modules=await module_tree(session, course_id),
+        prerequisites=[
+            PrerequisiteSummary.model_validate(p, from_attributes=True) for p in prerequisites
+        ],
+    )
 
 
 async def get_lesson(

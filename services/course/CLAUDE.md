@@ -6,7 +6,7 @@ observability and coding standards. This file covers only what is specific to th
 ## What this service owns
 
 The course catalogue and everything inside a course: courses, modules, lessons (metadata
-**and** body), publish runs; prerequisites and versions as they are built. It is
+**and** body), publish runs, prerequisites; versions as they are built. It is
 authoritative for what a course contains and whether it is published, and it owns the
 publishing saga.
 
@@ -70,7 +70,7 @@ the lesson list in reading order, and a `revision` that increases with every cha
 | Event | Emitted when |
 | --- | --- |
 | `course.created.v1` | course created |
-| `course.updated.v1` | metadata change; status → `publishing` / `failed` |
+| `course.updated.v1` | metadata change; prerequisite set change; status → `publishing` / `failed`; a prerequisite archived (one per dependent) |
 | `course.published.v1` | publish saga's last step |
 | `course.unpublished.v1` | `POST /courses/{id}/unpublish` |
 | `course.archived.v1` | `DELETE /courses/{id}` |
@@ -92,6 +92,10 @@ None yet. `content.indexed.v1` arrives with the content service's publish steps.
   serialises writers so positions and `revision` never collide.
 - Every change learning cares about goes through `record_course_event` — never write a
   status or seat limit without it, or `course_cache` silently drifts.
+- Prerequisites (`course_prerequisites`, `PUT /courses/{id}/prerequisites`) are editable like
+  metadata (any status but `publishing`/`archived`), must exist, can't be archived, and
+  can't form a cycle. Archiving a course removes it from every dependent's set. learning
+  enforces them at enrolment from the snapshot's `prerequisite_course_ids`.
 - Workflow-side service functions (`validate_for_publish`, `complete_publish`,
   `fail_publish`) must stay safe to run twice: activities are at-least-once.
 - The role enum is identity's. Compare the JWT's role claim as a string (`"admin"`).

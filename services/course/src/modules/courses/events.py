@@ -23,7 +23,13 @@ from smartcourse_contracts.platform_events import (
 )
 from smartcourse_contracts.topics import topic_for
 from src.db.outbox import add_outbox_message
-from src.modules.courses.models import Course, CourseModule, Lesson, PublishRun
+from src.modules.courses.models import (
+    Course,
+    CourseModule,
+    CoursePrerequisite,
+    Lesson,
+    PublishRun,
+)
 
 # Internal: never leaves this service, so it isn't in the contract registry and never
 # reaches Kafka.
@@ -38,6 +44,16 @@ async def _lesson_ids(session: AsyncSession, course_id: uuid.UUID) -> list[uuid.
         .join(CourseModule, CourseModule.id == Lesson.module_id)
         .where(Lesson.course_id == course_id)
         .order_by(CourseModule.position, Lesson.position)
+    )
+    return list(rows.scalars())
+
+
+async def prerequisite_ids(session: AsyncSession, course_id: uuid.UUID) -> list[uuid.UUID]:
+    """The courses a student must complete first — what learning enforces at enrolment."""
+    rows = await session.execute(
+        select(CoursePrerequisite.prerequisite_course_id)
+        .where(CoursePrerequisite.course_id == course_id)
+        .order_by(CoursePrerequisite.created_at, CoursePrerequisite.prerequisite_course_id)
     )
     return list(rows.scalars())
 
@@ -61,6 +77,7 @@ async def record_course_event(
             max_enrollments=course.max_enrollments,
             published_at=course.published_at,
             lesson_ids=await _lesson_ids(session, course.id),
+            prerequisite_course_ids=await prerequisite_ids(session, course.id),
         ),
     )
     add_outbox_message(

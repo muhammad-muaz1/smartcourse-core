@@ -12,7 +12,7 @@ import uuid
 from datetime import datetime
 from types import EllipsisType
 
-from sqlalchemy import and_, or_, select
+from sqlalchemy import and_, delete, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from platform_core.exceptions import ConflictError, ForbiddenError, NotFoundError
@@ -22,6 +22,7 @@ from src.modules.courses.models import (
     EDITABLE_CONTENT_STATUSES,
     Course,
     CourseLevel,
+    CoursePrerequisite,
     CourseStatus,
 )
 from src.modules.courses.schemas import CoursePublic
@@ -224,4 +225,30 @@ async def archive_course(
         )
     course.status = CourseStatus.ARCHIVED
     await record_course_event(session, course, "course.archived.v1")
+    await _detach_from_dependents(session, course.id)
     return course
+
+
+async def _detach_from_dependents(session: AsyncSession, course_id: uuid.UUID) -> None:
+    """An archived course can't be completed by anyone new, so leaving it as a
+    prerequisite would lock its dependents forever. Remove it from every dependent's set
+    and tell learning (course.updated.v1 per dependent). Dependents are locked in id
+    order so two concurrent archives can't deadlock on each other's dependents."""
+    dependent_ids = sorted(
+        (
+            await session.execute(
+                select(CoursePrerequisite.course_id).where(
+                    CoursePrerequisite.prerequisite_course_id == course_id
+                )
+            )
+        ).scalars()
+    )
+    if not dependent_ids:
+        return
+    dependents = [await get_course_for_update(session, i) for i in dependent_ids]
+    await session.execute(
+        delete(CoursePrerequisite).where(CoursePrerequisite.prerequisite_course_id == course_id)
+    )
+    for dependent in dependents:
+        if dependent.status != CourseStatus.ARCHIVED:
+            await record_course_event(session, dependent, "course.updated.v1")

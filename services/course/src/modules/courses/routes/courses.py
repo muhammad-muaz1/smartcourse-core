@@ -8,9 +8,16 @@ from platform_core.response import CursorPage, Envelope, success
 from src.core.dependencies import CurrentUser, get_current_user, require_roles
 from src.db.postgres import get_session
 from src.modules.courses.models import CourseLevel, CourseStatus
-from src.modules.courses.schemas import CourseCreate, CourseDetail, CoursePublic, CourseUpdate
+from src.modules.courses.schemas import (
+    CourseCreate,
+    CourseDetail,
+    CoursePublic,
+    CourseUpdate,
+    PrerequisitesReplace,
+    PrerequisiteSummary,
+)
 from src.modules.courses.service import courses as service
-from src.modules.courses.service import structure
+from src.modules.courses.service import prerequisites, structure
 
 router = APIRouter(prefix="/courses", tags=["courses"])
 
@@ -103,3 +110,28 @@ async def unpublish_course_route(
         session, course_id, current_user_id=current_user.id, role=current_user.role
     )
     return success(CoursePublic.model_validate(course, from_attributes=True))
+
+
+@router.get("/{course_id}/prerequisites", response_model=Envelope[list[PrerequisiteSummary]])
+async def list_prerequisites_route(
+    course_id: uuid.UUID, session: AsyncSession = Depends(get_session)
+) -> Envelope[list[PrerequisiteSummary]]:
+    rows = await prerequisites.list_prerequisites(session, course_id)
+    return success([PrerequisiteSummary.model_validate(r, from_attributes=True) for r in rows])
+
+
+@router.put("/{course_id}/prerequisites", response_model=Envelope[list[PrerequisiteSummary]])
+async def replace_prerequisites_route(
+    course_id: uuid.UUID,
+    body: PrerequisitesReplace,
+    current_user: CurrentUser = Depends(get_current_user),
+    session: AsyncSession = Depends(get_session),
+) -> Envelope[list[PrerequisiteSummary]]:
+    rows = await prerequisites.replace_prerequisites(
+        session,
+        course_id,
+        current_user_id=current_user.id,
+        role=current_user.role,
+        prerequisite_course_ids=body.course_ids,
+    )
+    return success([PrerequisiteSummary.model_validate(r, from_attributes=True) for r in rows])

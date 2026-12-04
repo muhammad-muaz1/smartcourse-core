@@ -47,6 +47,24 @@ class CoursePublic(BaseModel):
     updated_at: datetime
 
 
+# --- prerequisites -----------------------------------------------------------------
+
+MAX_PREREQUISITES = 20
+
+
+class PrerequisitesReplace(BaseModel):
+    """The complete prerequisite set; an empty list removes every prerequisite."""
+
+    course_ids: list[uuid.UUID] = Field(max_length=MAX_PREREQUISITES)
+
+
+class PrerequisiteSummary(BaseModel):
+    id: uuid.UUID
+    title: str
+    level: CourseLevel
+    status: CourseStatus
+
+
 # --- lessons -----------------------------------------------------------------------
 
 
@@ -150,6 +168,7 @@ class ModuleOrder(BaseModel):
 
 class CourseDetail(CoursePublic):
     modules: list[ModulePublic]
+    prerequisites: list[PrerequisiteSummary] = Field(default_factory=list)
 
 
 # --- publishing --------------------------------------------------------------------

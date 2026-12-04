@@ -17,6 +17,7 @@ def course_event(
     title: str = "Distributed Systems",
     event_type: CourseEventType = "course.updated.v1",
     lesson_ids: list[uuid.UUID] | None = None,
+    prerequisite_course_ids: list[uuid.UUID] | None = None,
 ) -> CourseEventV1:
     return CourseEventV1(
         event_id=uuid.uuid4(),
@@ -30,6 +31,7 @@ def course_event(
             instructor_id=instructor_id or uuid.uuid4(),
             max_enrollments=max_enrollments,
             lesson_ids=lesson_ids,
+            prerequisite_course_ids=prerequisite_course_ids,
         ),
     )
 
