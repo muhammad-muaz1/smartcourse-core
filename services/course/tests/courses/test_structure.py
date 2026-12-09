@@ -111,6 +111,32 @@ class TestLessons:
                 )
                 await session.flush()
 
+    async def test_the_database_rejects_a_lesson_whose_course_is_not_its_modules(
+        self, _db: None
+    ) -> None:
+        """course_id is denormalised from the module; the composite foreign key keeps the
+        copy honest for anything that bypasses add_lesson."""
+        owner = uuid.uuid4()
+        async with postgres.database.session_scope() as session:
+            course = await make_course(session, owner, modules=1)
+            other = await make_course(session, owner, modules=1)
+            module_id = (await structure.module_tree(session, course.id))[0].id
+            other_course_id = other.id
+
+        with pytest.raises(IntegrityError, match="fk_lessons_module_id_course_modules"):
+            async with postgres.database.session_scope() as session:
+                session.add(
+                    Lesson(
+                        module_id=module_id,
+                        course_id=other_course_id,
+                        title="misfiled",
+                        lesson_type=LessonType.TEXT,
+                        body={"content": "hello"},
+                        position=5,
+                    )
+                )
+                await session.flush()
+
     async def test_body_alone_is_validated_against_the_current_type(self, _db: None) -> None:
         owner = uuid.uuid4()
         async with postgres.database.session_scope() as session:

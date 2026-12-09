@@ -54,7 +54,7 @@ erDiagram
     }
     COURSE_MODULES {
         UUID id PK
-        UUID course_id FK
+        UUID course_id FK, UK "UK (id, course_id): target of lessons' composite FK"
         VARCHAR title
         TEXT description
         INTEGER position
@@ -63,8 +63,8 @@ erDiagram
     }
     COURSE_LESSONS {
         UUID id PK
-        UUID module_id FK
-        UUID course_id FK
+        UUID module_id FK "composite FK (module_id, course_id) -> course_modules(id, course_id)"
+        UUID course_id FK "denormalised; must match the module's course"
         VARCHAR title
         lesson_type lesson_type
         JSONB body
@@ -275,5 +275,6 @@ erDiagram
     %% analytics user/course/enrollment fact IDs refer to the respective source service IDs.
     %% Every inbox/outbox and analytics fact is service-local; event payloads are JSONB.
     %% course_prerequisites: PK (course_id, prerequisite_course_id), CHECK course_id <> prerequisite_course_id.
+    %% lessons(module_id, course_id) -> course_modules(id, course_id): composite FK keeps lessons.course_id equal to its module's.
     %% Additional uniqueness: course_modules(course_id, position), lessons(module_id, position),
     %% enrollments(student_id, course_id) when status <> withdrawn, notifications(source_event_id, kind).

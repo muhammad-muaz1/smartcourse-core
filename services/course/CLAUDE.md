@@ -96,6 +96,9 @@ None yet. `content.indexed.v1` arrives with the content service's publish steps.
   metadata (any status but `publishing`/`archived`), must exist, can't be archived, and
   can't form a cycle. Archiving a course removes it from every dependent's set. learning
   enforces them at enrolment from the snapshot's `prerequisite_course_ids`.
+- `lessons.course_id` is a copy of its module's course, enforced by the composite FK
+  `(module_id, course_id) → course_modules(id, course_id)`. Always set it from the module
+  (`add_lesson` does); a lesson can't be moved to another course's module.
 - Workflow-side service functions (`validate_for_publish`, `complete_publish`,
   `fail_publish`) must stay safe to run twice: activities are at-least-once.
 - The role enum is identity's. Compare the JWT's role claim as a string (`"admin"`).

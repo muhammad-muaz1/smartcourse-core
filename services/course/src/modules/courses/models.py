@@ -24,6 +24,7 @@ from sqlalchemy import (
     DateTime,
     Enum,
     ForeignKey,
+    ForeignKeyConstraint,
     Index,
     Integer,
     String,
@@ -138,6 +139,9 @@ class CourseModule(Base, UUIDMixin, TimestampMixin):
             initially="DEFERRED",
         ),
         CheckConstraint("position >= 0", name="position_non_negative"),
+        # Redundant as a key (id is already unique) — it exists only as the target of
+        # lessons' composite foreign key, which pins a lesson's course_id to its module's.
+        UniqueConstraint("id", "course_id", name="uq_course_modules_id_course_id"),
     )
 
     course_id: Mapped[uuid.UUID] = mapped_column(
@@ -174,12 +178,20 @@ class Lesson(Base, UUIDMixin, TimestampMixin):
             " AND jsonb_typeof(body -> 'video_url') IS NOT DISTINCT FROM 'string')",
             name="body_matches_lesson_type",
         ),
+        # course_id is denormalised from the module; this composite key makes the copy
+        # impossible to get wrong — a lesson's (module_id, course_id) must be a real
+        # module of that course. Deleting the module still cascades to its lessons.
+        ForeignKeyConstraint(
+            ["module_id", "course_id"],
+            ["course_modules.id", "course_modules.course_id"],
+            name="fk_lessons_module_id_course_modules",
+            ondelete="CASCADE",
+        ),
     )
 
-    module_id: Mapped[uuid.UUID] = mapped_column(
-        ForeignKey("course_modules.id", ondelete="CASCADE"), index=True
-    )
-    # Denormalised from the module so course-wide reads are one indexed query.
+    module_id: Mapped[uuid.UUID] = mapped_column(index=True)
+    # Denormalised from the module so course-wide reads are one indexed query; kept
+    # consistent with the module by the composite foreign key above.
     course_id: Mapped[uuid.UUID] = mapped_column(
         ForeignKey("courses.id", ondelete="CASCADE"), index=True
     )

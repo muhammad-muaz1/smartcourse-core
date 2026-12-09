@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2930" height="2193" viewBox="0 0 2930 2193">
+<svg xmlns="http://www.w3.org/2000/svg" width="2930" height="2215" viewBox="0 0 2930 2215">
 <defs>
   <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#182b3a" flood-opacity="0.13"/></filter>
   <marker id="end-dot" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5"><circle cx="3.5" cy="3.5" r="2.3" fill="#526779"/></marker>
@@ -16,7 +16,7 @@
   .note { font-size: 12px; }
   .edge { stroke: #526779; stroke-width: 1.7; fill: none; marker-end: url(#end-dot); }
 </style>
-<rect width="2930" height="2193" fill="#f5f8fb"/>
+<rect width="2930" height="2215" fill="#f5f8fb"/>
 <text x="40" y="46" class="title">SmartCourse — Database ERD</text>
 <text x="40" y="72" class="subtitle">Current PostgreSQL schemas • five isolated service databases • generated from service migrations and SQLAlchemy models</text>
 <text x="40" y="96" class="subtitle">Solid connectors are enforced foreign keys. Cross-database UUID references are logical only and are listed below.</text>
@@ -146,7 +146,7 @@
 <text x="734" y="621" class="field">UUID <tspan font-weight="600">id</tspan></text>
 <text x="1118" y="621" class="key">PK</text>
 <text x="734" y="640" class="field">UUID <tspan font-weight="600">course_id</tspan></text>
-<text x="1118" y="640" class="key">FK</text>
+<text x="1102" y="640" class="key">FK UK</text>
 <text x="734" y="659" class="field">VARCHAR <tspan font-weight="600">title</tspan></text>
 <text x="734" y="678" class="field">TEXT <tspan font-weight="600">description</tspan></text>
 <text x="734" y="697" class="field">INTEGER <tspan font-weight="600">position</tspan></text>
@@ -158,9 +158,9 @@
 <text x="734" y="824" class="field">UUID <tspan font-weight="600">id</tspan></text>
 <text x="1118" y="824" class="key">PK</text>
 <text x="734" y="843" class="field">UUID <tspan font-weight="600">module_id</tspan></text>
-<text x="1118" y="843" class="key">FK</text>
+<text x="1074" y="843" class="key">FK (comp)</text>
 <text x="734" y="862" class="field">UUID <tspan font-weight="600">course_id</tspan></text>
-<text x="1118" y="862" class="key">FK</text>
+<text x="1074" y="862" class="key">FK (comp)</text>
 <text x="734" y="881" class="field">VARCHAR <tspan font-weight="600">title</tspan></text>
 <text x="734" y="900" class="field">lesson_type <tspan font-weight="600">lesson_type</tspan></text>
 <text x="734" y="919" class="field">JSONB <tspan font-weight="600">body</tspan></text>
@@ -392,6 +392,7 @@
 <text x="48" y="2057" class="note">• PK = primary key • FK = foreign key • UK = unique • timestamps and key columns follow the current migrations.</text>
 <text x="48" y="2079" class="note">• Composite keys: course_prerequisites PK (course_id, prerequisite_course_id), both FKs to courses.id, CHECK course_id &lt;&gt; prerequisite_course_id.</text>
 <text x="48" y="2101" class="note">• Composite uniqueness: course_modules(course_id, position); lessons(module_id, position).</text>
-<text x="48" y="2123" class="note">• Partial uniqueness: enrollments(student_id, course_id) when status is not withdrawn.</text>
-<text x="48" y="2145" class="note">• notifications(source_event_id, kind) is unique to prevent duplicate event notifications.</text>
+<text x="48" y="2123" class="note">• Composite FK: lessons(module_id, course_id) → course_modules(id, course_id), backed by UK course_modules(id, course_id), so a lesson's denormalised course_id always matches its module's course.</text>
+<text x="48" y="2145" class="note">• Partial uniqueness: enrollments(student_id, course_id) when status is not withdrawn.</text>
+<text x="48" y="2167" class="note">• notifications(source_event_id, kind) is unique to prevent duplicate event notifications.</text>
 </svg>
