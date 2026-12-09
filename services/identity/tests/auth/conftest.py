@@ -8,6 +8,7 @@ from platform_core.config import PostgresSettings, RedisSettings
 from src.db import postgres
 from src.db import redis as redis_db
 from src.db.base import Base
+from tests.helpers import seed_roles
 
 
 @pytest.fixture
@@ -21,6 +22,7 @@ async def db_and_redis(
     engine = postgres.database.engine
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
+        await seed_roles(conn)
 
     try:
         yield

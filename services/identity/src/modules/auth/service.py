@@ -27,7 +27,7 @@ from src.core.security import (
 from src.modules.auth.models import RefreshToken
 from src.modules.auth.schemas import TokenPair
 from src.modules.users import service as users_service
-from src.modules.users.models import User, UserRole
+from src.modules.users.models import User
 
 logger = structlog.get_logger(__name__)
 
@@ -100,7 +100,7 @@ async def register(
     email: str,
     password: str,
     full_name: str,
-    role: UserRole,
+    role: str,
     client_ip: str,
     settings: SecuritySettings,
 ) -> User:
@@ -113,6 +113,8 @@ async def register(
     if attempts > settings.register_throttle_per_hour:
         raise RateLimitedError("Too many registration attempts from this address.")
 
+    # Before the email check, so an invalid role never reveals whether an email exists.
+    await users_service.resolve_role(session, role, self_registration=True)
     if await users_service.get_by_email(session, email) is not None:
         raise ConflictError("An account with this email already exists.")
 

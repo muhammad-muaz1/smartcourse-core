@@ -11,6 +11,7 @@ from src.db import postgres
 from src.db.base import Base
 from src.modules.users import service
 from src.modules.users.models import UserRole
+from tests.helpers import seed_roles
 
 
 @pytest.fixture
@@ -19,6 +20,7 @@ async def _db(postgres_container: PostgresContainer) -> AsyncIterator[None]:
     engine = postgres.database.engine
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
+        await seed_roles(conn)
     try:
         yield
     finally:

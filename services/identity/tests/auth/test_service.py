@@ -25,7 +25,8 @@ from src.db import redis as redis_db
 from src.db.outbox import OutboxMessage
 from src.modules.auth import service
 from src.modules.users import service as users_service
-from src.modules.users.models import UserRole
+from src.modules.users.models import Role, UserRole
+from src.modules.users.service import RoleNotSelfRegisterableError, UnknownRoleError
 
 
 class _CapturingSender:
@@ -68,7 +69,7 @@ async def _register(
     settings: SecuritySettings,
     *,
     email: str = "student@example.com",
-    role: UserRole = UserRole.STUDENT,
+    role: str = UserRole.STUDENT,
 ) -> uuid.UUID:
     async for session in postgres.get_session():
         user = await service.register(
@@ -151,6 +152,48 @@ class TestRegister:
                     client_ip="203.0.113.9",
                     settings=security_settings,
                 )
+
+
+class TestRoles:
+    async def test_registration_can_never_grant_admin(
+        self, db_and_redis: None, security_settings: SecuritySettings
+    ) -> None:
+        with pytest.raises(RoleNotSelfRegisterableError):
+            await _register(security_settings, email="sneaky@example.com", role="admin")
+
+    async def test_an_unknown_role_is_rejected(
+        self, db_and_redis: None, security_settings: SecuritySettings
+    ) -> None:
+        with pytest.raises(UnknownRoleError):
+            await _register(security_settings, email="who@example.com", role="wizard")
+
+    async def test_a_role_added_as_a_row_works_without_a_migration(
+        self, db_and_redis: None, security_settings: SecuritySettings
+    ) -> None:
+        """The point of the roles table: a new role is an INSERT, and it flows through
+        to the token and the event as its name."""
+        async for session in postgres.get_session():
+            session.add(Role(name="mentor", is_self_registerable=True))
+
+        user_id = await _register(security_settings, email="mentor@example.com", role="mentor")
+
+        async for session in postgres.get_session():
+            user = await users_service.get_by_id(session, user_id)
+            assert user is not None
+            assert user.role == "mentor"
+            rows = (await session.execute(select(OutboxMessage))).scalars().all()
+        assert UserEventV1.model_validate(rows[0].payload).user.role == "mentor"
+
+        async for session in postgres.get_session():
+            _, tokens = await service.login(
+                session,
+                redis_db.get_redis(),
+                email="mentor@example.com",
+                password="correcthorse123",
+                settings=security_settings,
+            )
+        payload = decode_access_token(tokens.access_token, settings=security_settings)
+        assert payload["role"] == "mentor"
 
 
 class TestLogin:

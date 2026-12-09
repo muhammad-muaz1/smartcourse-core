@@ -42,3 +42,8 @@ None.
 - The access-token denylist is checked only here. Other services honour a logout when
   the access token expires (≤15 minutes) — docs/adr/0010.
 - Admin accounts come only from `make create-admin`; registration can never grant `admin`.
+- Roles are rows in `roles` (`users.role_id` FK, one role per user), not an enum: adding a
+  role is an `INSERT`, no migration. Registration accepts only roles with
+  `is_self_registerable`; `admin` is seeded without it. Outside identity a role is just its
+  `name` (JWT `role` claim, `user.registered.v1`) — never expose `role_id`. A new role still
+  needs code wherever authorization should recognise it (`require_roles(...)`).

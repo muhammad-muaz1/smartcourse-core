@@ -1,6 +1,6 @@
 """Creates an admin account directly. This is the only way to get one — self-
-registration deliberately can't grant the admin role (src/modules/auth/schemas.py
-restricts POST /auth/register to student/instructor).
+registration deliberately can't grant the admin role (POST /auth/register accepts only
+roles with roles.is_self_registerable, and admin is seeded without it).
 
 Run via `make create-admin` or, from services/identity/:
     python -m scripts.create_admin --email admin@example.com --full-name "Admin User"

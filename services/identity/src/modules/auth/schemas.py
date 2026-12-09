@@ -6,17 +6,16 @@ from pydantic import BaseModel, EmailStr, Field
 
 from src.modules.users.models import UserRole
 
-# Self-registration can only ever produce a student or instructor account — granting
-# admin is an explicit, separate act (PATCH /users/{id}/role, admin-only), never
-# something a registration payload can request for itself.
-SelfRegisterableRole = Literal[UserRole.STUDENT, UserRole.INSTRUCTOR]
+# Which roles a registration may request is data, not code: only roles whose
+# roles.is_self_registerable is set (student and instructor as seeded) — the service
+# checks it against the table. Admin can never be self-assigned.
 
 
 class RegisterRequest(BaseModel):
     email: EmailStr
     password: str = Field(min_length=8, max_length=128)
     full_name: str = Field(min_length=1, max_length=255)
-    role: SelfRegisterableRole = UserRole.STUDENT
+    role: str = Field(default=UserRole.STUDENT, min_length=1, max_length=32)
 
 
 class LoginRequest(BaseModel):
@@ -45,7 +44,7 @@ class UserPublic(BaseModel):
     id: uuid.UUID
     email: EmailStr
     full_name: str
-    role: UserRole
+    role: str
     is_active: bool
     created_at: datetime
 
