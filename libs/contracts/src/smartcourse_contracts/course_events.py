@@ -38,7 +38,11 @@ class CourseSnapshotV1(BaseModel):
     title: str
     status: CourseCatalogStatus
     instructor_id: uuid.UUID
-    # None = unlimited seats.
+    # Seat limit. None = unlimited seats.
+    course_capacity: int | None = None
+    # Deprecated: the old name for course_capacity. Producers still send it with the same
+    # value so readers built before the rename keep working (removing it is a v2).
+    # Readers: prefer course_capacity when it was sent (see ``capacity``).
     max_enrollments: int | None = None
     published_at: datetime | None = None
     # Every lesson in the course, in reading order. What learning measures progress and
@@ -48,6 +52,14 @@ class CourseSnapshotV1(BaseModel):
     # learning against its own completion records. None = sent by a producer that
     # predates the field (keep what you hold); [] = no prerequisites.
     prerequisite_course_ids: list[uuid.UUID] | None = None
+
+    @property
+    def capacity(self) -> int | None:
+        """The seat limit, whichever producer version sent it: course_capacity if present,
+        else the deprecated max_enrollments (events written before the rename)."""
+        if "course_capacity" in self.model_fields_set:
+            return self.course_capacity
+        return self.max_enrollments
 
 
 class CourseEventV1(BaseModel):

@@ -224,10 +224,10 @@ class TestLifecycle:
                 title="New",
                 description=None,
                 level=None,
-                max_enrollments=None,
+                course_capacity=None,
             )
             assert course.revision == 2
-            assert course.max_enrollments is None
+            assert course.course_capacity is None
             course = await courses.archive_course(
                 session, course.id, current_user_id=owner, role=INSTRUCTOR
             )

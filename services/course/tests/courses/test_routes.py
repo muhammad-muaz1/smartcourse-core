@@ -47,7 +47,7 @@ def _build_course(client: TestClient, owner: dict[str, str]) -> tuple[str, str, 
     course = client.post(
         "/api/v1/courses",
         headers=owner,
-        json={"title": "DS", "description": "d", "level": "advanced", "max_enrollments": 5},
+        json={"title": "DS", "description": "d", "level": "advanced", "course_capacity": 5},
     ).json()["data"]
     module = client.post(
         f"/api/v1/courses/{course['id']}/modules", headers=owner, json={"title": "M1"}
@@ -154,11 +154,11 @@ def test_unpublish_and_metadata_updates(client: TestClient, tokens: TokenFactory
     student = tokens("student")
     assert client.get(f"/api/v1/lessons/{lesson_id}", headers=student).status_code == 200
     raised = client.patch(
-        f"/api/v1/courses/{course_id}", headers=owner, json={"max_enrollments": 50}
+        f"/api/v1/courses/{course_id}", headers=owner, json={"course_capacity": 50}
     )
-    assert raised.json()["data"]["max_enrollments"] == 50
+    assert raised.json()["data"]["course_capacity"] == 50
     kept = client.patch(f"/api/v1/courses/{course_id}", headers=owner, json={"title": "DS 2"})
-    assert kept.json()["data"]["max_enrollments"] == 50  # omitted → unchanged
+    assert kept.json()["data"]["course_capacity"] == 50  # omitted → unchanged
 
     unpublished = client.post(f"/api/v1/courses/{course_id}/unpublish", headers=owner)
     assert unpublished.json()["data"]["status"] == "draft"

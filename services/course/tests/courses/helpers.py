@@ -19,7 +19,7 @@ async def make_course(
         description="d",
         level=CourseLevel.ADVANCED,
         instructor_id=owner,
-        max_enrollments=10,
+        course_capacity=10,
     )
     for m in range(modules):
         module = await structure.add_module(

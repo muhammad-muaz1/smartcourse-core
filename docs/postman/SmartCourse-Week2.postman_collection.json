@@ -366,10 +366,10 @@
                 "courses"
               ]
             },
-            "description": "`max_enrollments` is new (omit or null = unlimited). Emits course.created.v1.",
+            "description": "`course_capacity` is new (omit or null = unlimited). Emits course.created.v1.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"Distributed Systems in Practice\",\n  \"description\": \"Sagas, outboxes and idempotency.\",\n  \"level\": \"advanced\",\n  \"max_enrollments\": 1\n}"
+              "raw": "{\n  \"title\": \"Distributed Systems in Practice\",\n  \"description\": \"Sagas, outboxes and idempotency.\",\n  \"level\": \"advanced\",\n  \"course_capacity\": 1\n}"
             }
           },
           "event": [
@@ -438,7 +438,7 @@
                 "{{courseId}}"
               ]
             },
-            "description": "Allowed in draft/failed/published. `\"max_enrollments\": null` removes the limit; omitting it leaves it unchanged. 409 COURSE_NOT_EDITABLE while publishing or archived.",
+            "description": "Allowed in draft/failed/published. `\"course_capacity\": null` removes the limit; omitting it leaves it unchanged. 409 COURSE_NOT_EDITABLE while publishing or archived.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"title\": \"Distributed Systems in Practice (2026)\"\n}"

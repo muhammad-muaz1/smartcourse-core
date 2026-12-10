@@ -52,7 +52,7 @@ def _key() -> dict[str, str]:
 
 def test_enrolment_flow(client: TestClient, tokens: TokenFactory) -> None:
     instructor_id, student_id = uuid.uuid4(), uuid.uuid4()
-    course_id = _published_course(client, instructor_id, max_enrollments=1)
+    course_id = _published_course(client, instructor_id, course_capacity=1)
     student = tokens("student", student_id)
     url = f"/api/v1/courses/{course_id}/enrollments"
 

@@ -7,6 +7,7 @@ import uuid
 import pytest
 
 from platform_core.exceptions import ForbiddenError
+from smartcourse_contracts.course_events import CourseEventV1
 from src.db import postgres
 from src.modules.enrollments.models import CourseCache, EnrollmentStatus
 from src.modules.enrollments.service import enrollments as service
@@ -47,6 +48,24 @@ class TestCourseCache:
         cache = await _cache(course_id)
         assert (cache.title, cache.active_enrollments) == ("Renamed", 1)
 
+    async def test_an_event_from_before_the_rename_still_sets_the_capacity(self, _db: None) -> None:
+        """Events retained in Kafka from before course_capacity existed carry only the
+        deprecated max_enrollments; the cache must still pick up the seat limit."""
+        course_id = uuid.uuid4()
+        old = course_event(course_id, revision=1)
+        payload = old.model_dump(mode="json")
+        del payload["course"]["course_capacity"]
+        payload["course"]["max_enrollments"] = 7
+        await apply_course_event(CourseEventV1.model_validate(payload))
+        assert (await _cache(course_id)).course_capacity == 7
+
+    async def test_course_capacity_wins_and_null_still_means_unlimited(self, _db: None) -> None:
+        course_id = await _course(course_capacity=5)
+        payload = course_event(course_id, revision=2).model_dump(mode="json")
+        payload["course"]["max_enrollments"] = 99  # stale duplicate; course_capacity=None wins
+        await apply_course_event(CourseEventV1.model_validate(payload))
+        assert (await _cache(course_id)).course_capacity is None
+
 
 class TestEnroll:
     async def test_unknown_course(self, _db: None) -> None:
@@ -72,7 +91,7 @@ class TestEnroll:
         assert (await _cache(course_id)).active_enrollments == 1
 
     async def test_seat_limit_and_duplicate_wins_over_full(self, _db: None) -> None:
-        course_id = await _course(max_enrollments=1)
+        course_id = await _course(course_capacity=1)
         first = uuid.uuid4()
         async with postgres.database.session_scope() as session:
             await service.enroll(session, course_id=course_id, student_id=first)
@@ -86,7 +105,7 @@ class TestEnroll:
         assert (await _cache(course_id)).active_enrollments == 1
 
     async def test_withdraw_frees_the_seat_and_allows_re_enrolment(self, _db: None) -> None:
-        course_id = await _course(max_enrollments=1)
+        course_id = await _course(course_capacity=1)
         student = uuid.uuid4()
         async with postgres.database.session_scope() as session:
             enrollment = await service.enroll(session, course_id=course_id, student_id=student)

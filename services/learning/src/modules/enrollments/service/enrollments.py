@@ -129,7 +129,7 @@ async def enroll(
     # After the insert (so ALREADY_ENROLLED wins), before the seat check; raising rolls
     # the insert back.
     await _ensure_prerequisites_met(session, course, student_id)
-    if course.max_enrollments is not None and course.active_enrollments >= course.max_enrollments:
+    if course.course_capacity is not None and course.active_enrollments >= course.course_capacity:
         raise CourseFullError()
     course.active_enrollments += 1
     await record_enrollment_event(session, enrollment, course, "enrollment.created.v1")

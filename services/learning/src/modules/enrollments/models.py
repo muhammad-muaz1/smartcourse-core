@@ -58,7 +58,7 @@ class CourseCache(Base):
     title: Mapped[str] = mapped_column(String(255))
     status: Mapped[str] = mapped_column(String(32))
     instructor_id: Mapped[uuid.UUID] = mapped_column(index=True)
-    max_enrollments: Mapped[int | None] = mapped_column(Integer, default=None)
+    course_capacity: Mapped[int | None] = mapped_column(Integer, default=None)
     published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
     # Every lesson id (as strings), in reading order, from the latest snapshot.
     lesson_ids: Mapped[list[str]] = mapped_column(

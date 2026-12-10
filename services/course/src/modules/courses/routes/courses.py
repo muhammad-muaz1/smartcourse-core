@@ -38,7 +38,7 @@ async def create_course_route(
         description=body.description,
         level=body.level,
         instructor_id=current_user.id,
-        max_enrollments=body.max_enrollments,
+        course_capacity=body.course_capacity,
     )
     return success(CoursePublic.model_validate(course, from_attributes=True))
 
@@ -81,8 +81,8 @@ async def update_course_route(
         description=body.description,
         level=body.level,
         # Omitted → unchanged; explicit null → unlimited.
-        max_enrollments=(
-            body.max_enrollments if "max_enrollments" in body.model_fields_set else ...
+        course_capacity=(
+            body.course_capacity if "course_capacity" in body.model_fields_set else ...
         ),
     )
     return success(CoursePublic.model_validate(course, from_attributes=True))

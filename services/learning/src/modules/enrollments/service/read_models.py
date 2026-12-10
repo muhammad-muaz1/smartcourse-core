@@ -23,7 +23,7 @@ async def apply_course_event(session: AsyncSession, event: CourseEventV1) -> boo
         "title": snapshot.title,
         "status": snapshot.status,
         "instructor_id": snapshot.instructor_id,
-        "max_enrollments": snapshot.max_enrollments,
+        "course_capacity": snapshot.capacity,
         "published_at": snapshot.published_at,
         "revision": snapshot.revision,
         "synced_at": now(),

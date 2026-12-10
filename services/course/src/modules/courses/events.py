@@ -74,7 +74,9 @@ async def record_course_event(
             title=course.title,
             status=course.status.value,
             instructor_id=course.instructor_id,
-            max_enrollments=course.max_enrollments,
+            course_capacity=course.course_capacity,
+            # Deprecated duplicate, kept for readers that predate course_capacity.
+            max_enrollments=course.course_capacity,
             published_at=course.published_at,
             lesson_ids=await _lesson_ids(session, course.id),
             prerequisite_course_ids=await prerequisite_ids(session, course.id),

@@ -130,7 +130,7 @@ async def build_course(
         json={
             "title": f"Smoke {RUN} {lessons}L",
             "description": "Week-3 smoke",
-            "max_enrollments": seats,
+            "course_capacity": seats,
         },
     )
     lesson_ids: list[str] = []

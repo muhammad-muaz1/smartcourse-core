@@ -45,6 +45,9 @@
 <rect x="2320" y="144" width="550" height="12" fill="#3b718c"/>
 <text x="2338" y="140" class="service">analytics service</text>
 <text x="2852" y="139" class="db" text-anchor="end">PostgreSQL database: analytics_db</text>
+<path class="edge" d="M 152 263.0 H 64 V 948.0 H 152"/>
+<text x="109" y="279.0" class="key">0..*</text>
+<text x="109" y="944.0" class="key">1</text>
 <path class="edge" d="M 152 263.0 H 54 V 494.5 H 152"/>
 <text x="109" y="259.0" class="key">1</text>
 <text x="109" y="490.5" class="key">0..*</text>
@@ -84,7 +87,8 @@
 <text x="548" y="234" class="key">UK</text>
 <text x="164" y="253" class="field">VARCHAR <tspan font-weight="600">hashed_password</tspan></text>
 <text x="164" y="272" class="field">VARCHAR <tspan font-weight="600">full_name</tspan></text>
-<text x="164" y="291" class="field">user_role <tspan font-weight="600">role</tspan></text>
+<text x="164" y="291" class="field">UUID <tspan font-weight="600">role_id</tspan></text>
+<text x="548" y="291" class="key">FK</text>
 <text x="164" y="310" class="field">BOOLEAN <tspan font-weight="600">is_active</tspan></text>
 <text x="164" y="329" class="field">TIMESTAMPTZ <tspan font-weight="600">created_at</tspan></text>
 <text x="164" y="348" class="field">TIMESTAMPTZ <tspan font-weight="600">updated_at</tspan></text>
@@ -117,6 +121,17 @@
 <text x="164" y="792" class="field">TIMESTAMPTZ <tspan font-weight="600">published_at</tspan></text>
 <text x="164" y="811" class="field">INTEGER <tspan font-weight="600">attempts</tspan></text>
 <text x="164" y="830" class="field">TEXT <tspan font-weight="600">last_error</tspan></text>
+<g filter="url(#shadow)"><rect x="152" y="868" width="430" height="160" rx="7" fill="#fff" stroke="#c9d5df"/>
+<path d="M 159 868 H 575 Q 582 868 582 875 V 902 H 152 V 875 Q 152 868 159 868" fill="#286090"/>
+<text x="164" y="890" class="entity">roles</text></g>
+<text x="164" y="919" class="field">UUID <tspan font-weight="600">id</tspan></text>
+<text x="548" y="919" class="key">PK</text>
+<text x="164" y="938" class="field">VARCHAR <tspan font-weight="600">name</tspan></text>
+<text x="548" y="938" class="key">UK</text>
+<text x="164" y="957" class="field">TEXT <tspan font-weight="600">description</tspan></text>
+<text x="164" y="976" class="field">BOOLEAN <tspan font-weight="600">is_self_registerable</tspan></text>
+<text x="164" y="995" class="field">TIMESTAMPTZ <tspan font-weight="600">created_at</tspan></text>
+<text x="164" y="1014" class="field">TIMESTAMPTZ <tspan font-weight="600">updated_at</tspan></text>
 <g filter="url(#shadow)"><rect x="722" y="164" width="430" height="255" rx="7" fill="#fff" stroke="#c9d5df"/>
 <path d="M 729 164 H 1145 Q 1152 164 1152 171 V 198 H 722 V 171 Q 722 164 729 164" fill="#287d68"/>
 <text x="734" y="186" class="entity">courses</text></g>
@@ -127,7 +142,7 @@
 <text x="734" y="272" class="field">course_level <tspan font-weight="600">level</tspan></text>
 <text x="734" y="291" class="field">course_status <tspan font-weight="600">status</tspan></text>
 <text x="734" y="310" class="field">UUID <tspan font-weight="600">instructor_id</tspan></text>
-<text x="734" y="329" class="field">INTEGER <tspan font-weight="600">max_enrollments</tspan></text>
+<text x="734" y="329" class="field">INTEGER <tspan font-weight="600">course_capacity</tspan></text>
 <text x="734" y="348" class="field">INTEGER <tspan font-weight="600">revision</tspan></text>
 <text x="734" y="367" class="field">TIMESTAMPTZ <tspan font-weight="600">published_at</tspan></text>
 <text x="734" y="386" class="field">TIMESTAMPTZ <tspan font-weight="600">created_at</tspan></text>
@@ -224,7 +239,7 @@
 <text x="1304" y="234" class="field">VARCHAR <tspan font-weight="600">title</tspan></text>
 <text x="1304" y="253" class="field">VARCHAR <tspan font-weight="600">status</tspan></text>
 <text x="1304" y="272" class="field">UUID <tspan font-weight="600">instructor_id</tspan></text>
-<text x="1304" y="291" class="field">INTEGER <tspan font-weight="600">max_enrollments</tspan></text>
+<text x="1304" y="291" class="field">INTEGER <tspan font-weight="600">course_capacity</tspan></text>
 <text x="1304" y="310" class="field">TIMESTAMPTZ <tspan font-weight="600">published_at</tspan></text>
 <text x="1304" y="329" class="field">JSONB <tspan font-weight="600">lesson_ids</tspan></text>
 <text x="1304" y="348" class="field">JSONB <tspan font-weight="600">prerequisite_course_ids</tspan></text>

@@ -81,14 +81,14 @@ async def create_course(
     description: str,
     level: CourseLevel,
     instructor_id: uuid.UUID,
-    max_enrollments: int | None = None,
+    course_capacity: int | None = None,
 ) -> Course:
     course = Course(
         title=title,
         description=description,
         level=level,
         instructor_id=instructor_id,
-        max_enrollments=max_enrollments,
+        course_capacity=course_capacity,
         revision=0,
         status=CourseStatus.DRAFT,
     )
@@ -171,7 +171,7 @@ async def update_course(
     description: str | None,
     level: CourseLevel | None,
     # ``...`` = not provided (leave unchanged); ``None`` = remove the seat limit.
-    max_enrollments: int | None | EllipsisType = ...,
+    course_capacity: int | None | EllipsisType = ...,
 ) -> Course:
     course = await get_course_for_update(session, course_id)
     ensure_can_modify(course, current_user_id=current_user_id, role=role, action="update")
@@ -188,8 +188,8 @@ async def update_course(
         course.description = description
     if level is not None:
         course.level = level
-    if not isinstance(max_enrollments, EllipsisType):
-        course.max_enrollments = max_enrollments
+    if not isinstance(course_capacity, EllipsisType):
+        course.course_capacity = course_capacity
 
     await record_course_event(session, course, "course.updated.v1")
     return course

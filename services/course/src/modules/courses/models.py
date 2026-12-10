@@ -83,7 +83,7 @@ class Course(Base, UUIDMixin, TimestampMixin):
     __tablename__ = "courses"
     __table_args__ = (
         CheckConstraint(
-            "max_enrollments IS NULL OR max_enrollments > 0", name="max_enrollments_positive"
+            "course_capacity IS NULL OR course_capacity > 0", name="course_capacity_positive"
         ),
     )
 
@@ -99,7 +99,7 @@ class Course(Base, UUIDMixin, TimestampMixin):
     # service's database, and cross-service references are by UUID only (CLAUDE.md §6).
     instructor_id: Mapped[uuid.UUID] = mapped_column(index=True)
     # Seat limit enforced by learning against its course_cache. None = unlimited.
-    max_enrollments: Mapped[int | None] = mapped_column(Integer, default=None)
+    course_capacity: Mapped[int | None] = mapped_column(Integer, default=None)
     # Bumped on every change that emits a course.* event. Consumers apply an event only
     # if its revision is newer than what they hold, so out-of-order delivery is safe.
     revision: Mapped[int] = mapped_column(Integer, default=0, server_default=text("0"))

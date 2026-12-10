@@ -25,6 +25,18 @@
           "title": "Instructor Id",
           "type": "string"
         },
+        "course_capacity": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Course Capacity"
+        },
         "max_enrollments": {
           "anyOf": [
             {

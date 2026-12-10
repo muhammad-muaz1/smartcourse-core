@@ -21,17 +21,17 @@ class CourseCreate(BaseModel):
     description: str = Field(min_length=1, max_length=10_000)
     level: CourseLevel = CourseLevel.BEGINNER
     # Omit or null for unlimited seats.
-    max_enrollments: int | None = Field(default=None, gt=0, le=1_000_000)
+    course_capacity: int | None = Field(default=None, gt=0, le=1_000_000)
 
 
 class CourseUpdate(BaseModel):
-    """Partial update. ``max_enrollments: null`` explicitly removes the seat limit;
+    """Partial update. ``course_capacity: null`` explicitly removes the seat limit;
     omitting the field leaves it unchanged."""
 
     title: str | None = Field(default=None, min_length=1, max_length=255)
     description: str | None = Field(default=None, min_length=1, max_length=10_000)
     level: CourseLevel | None = None
-    max_enrollments: int | None = Field(default=None, gt=0, le=1_000_000)
+    course_capacity: int | None = Field(default=None, gt=0, le=1_000_000)
 
 
 class CoursePublic(BaseModel):
@@ -41,7 +41,7 @@ class CoursePublic(BaseModel):
     level: CourseLevel
     status: CourseStatus
     instructor_id: uuid.UUID
-    max_enrollments: int | None
+    course_capacity: int | None
     published_at: datetime | None
     created_at: datetime
     updated_at: datetime
